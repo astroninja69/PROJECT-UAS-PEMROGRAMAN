@@ -2,9 +2,10 @@
 
 | Tanggal | Anggota | Perintah penting | Hasil | Yang dicek atau diperbaiki manusia |
 |---|---|---|---|---|
-| 27 Nov 2026 | Dzaki | Kerjakan TK1 sesuai arahan deck "Tugas Kecil 1" (Claude Code) | Kerangka repo, template riset, panduan wawancara, draf kriteria gugur | [ISI setelah diperiksa] |
-| 27 Nov 2026 | Dzaki | Periksa 3 kandidat skill dan syarat biaya harness (Claude Code) | Tabel di SKILL-TERPASANG.md dan catatan di HARNESS.md | [ISI setelah diperiksa] |
-| 27 Nov 2026 | Dzaki | Buat repo di GitHub, commit, dan push (Claude Code) | Repo privat lp-k04-50-masalah berisi kerangka TK1 | [ISI setelah diperiksa] |
-| 27 Nov 2026 | Dzaki | Buat kerangka TK2 dan TK3 (Claude Code) | Matriks XLSX berumus (diuji dengan angka uji pada salinan), template TK2, folder produk, template landing page | [ISI setelah diperiksa] |
+| 27 Nov 2026 | Dzaki | Kerjakan TK1 sesuai arahan deck "Tugas Kecil 1" (Claude Code) | Kerangka repo, template riset, panduan wawancara, draf kriteria gugur | Belum diperiksa |
+| 27 Nov 2026 | Dzaki | Periksa 3 kandidat skill dan syarat biaya harness (Claude Code) | Tabel di SKILL-TERPASANG.md dan catatan di HARNESS.md | Belum diperiksa |
+| 27 Nov 2026 | Dzaki | Buat repo di GitHub, commit, dan push (Claude Code) | Repo privat lp-k04-50-masalah berisi kerangka TK1 | Belum diperiksa |
+| 27 Nov 2026 | Dzaki | Buat kerangka TK2 dan TK3 (Claude Code) | Matriks XLSX berumus (diuji dengan angka uji pada salinan), template TK2, folder produk, template landing page | Belum diperiksa |
 | 27 Nov 2026 | Dzaki | Kumpulkan 50 masalah lewat riset internet (Claude Code) | 50 baris dengan tautan sumber di 01-riset; panduan dan kriteria G1 disesuaikan | Dzaki menyatakan sudah memeriksa berkas nomor 1–10; anggota lain belum |
-| 27 Nov 2026 | Dzaki | Saring 50 masalah, ambil tangkapan layar, riset pesaing 20 kandidat (Claude Code) | saring-20.md (20 lolos), 01-riset/bukti, KENAPA-KAMI.md v1 | [ISI setelah diperiksa] |
+| 27 Nov 2026 | Dzaki | Saring 50 masalah, ambil tangkapan layar, riset pesaing 20 kandidat (Claude Code) | saring-20.md (20 lolos), 01-riset/bukti, KENAPA-KAMI.md v1 | Belum diperiksa |
+| 27 Nov 2026 | Dzaki | Lengkapi TK1: pasang dan uji 2 skill, uji sambungan Sheets, cek pesaing, lengkapi bukti (Claude Code) | SKILL-TERPASANG.md, HARNESS.md, KENAPA-KAMI.md, 50 tangkapan layar | Dzaki menyetujui unduhan skill dan pembuatan spreadsheet; isi belum diperiksa |

@@ -6,13 +6,13 @@
 
 | Issue | Branch | Penanggung jawab |
 |---|---|---|
-| TK1: Paket Dasar | paket-dasar | [ISI] |
+| TK1: Paket Dasar | paket-dasar | Dzaki |
 | TK1: 10 masalah Dzaki | masalah-dzaki | Dzaki |
 | TK1: 10 masalah Ramadhan | masalah-ramadhan | Ramadhan |
 | TK1: 10 masalah Doni | masalah-doni | Doni |
 | TK1: 10 masalah Radli | masalah-radli | Radli |
 | TK1: 10 masalah Prasetyo | masalah-prasetyo | Prasetyo |
-| TK1: saring ke 20 dan KENAPA-KAMI v1 | saring-20 | [ISI] |
+| TK1: saring ke 20 dan KENAPA-KAMI v1 | saring-20 | Dzaki |
 
 Kriteria gugur di `saring-20.md` di-commit sebelum daftar masalah digabung.
 
@@ -30,7 +30,7 @@ Kriteria gugur di `saring-20.md` di-commit sebelum daftar masalah digabung.
 - [ ] Tiap anggota sudah commit dari akunnya sendiri
 - [ ] Tidak ada kunci rahasia, nama, atau nomor HP narasumber
 - [ ] Setiap kutipan ulasan cocok dengan tangkapan layarnya
-- [ ] Tidak ada tanda `[ISI` yang tersisa
+- [ ] Tidak ada isian kosong yang tersisa
 - [ ] Tag tertulis tepat `tugas-1`, terbit sebelum 23.59 WIB
 
 Setelah terbit: jangan memindah tag, jangan force push.
