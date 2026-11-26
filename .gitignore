@@ -1,0 +1,6 @@
+.env
+.env.*
+data-mentah/
+~$*
+.DS_Store
+Thumbs.db
