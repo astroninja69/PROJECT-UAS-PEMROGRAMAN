@@ -5,3 +5,4 @@
 | 27 Nov 2026 | Dzaki | Kerjakan TK1 sesuai arahan deck "Tugas Kecil 1" (Claude Code) | Kerangka repo, template riset, panduan wawancara, draf kriteria gugur | [ISI setelah diperiksa] |
 | 27 Nov 2026 | Dzaki | Periksa 3 kandidat skill dan syarat biaya harness (Claude Code) | Tabel di SKILL-TERPASANG.md dan catatan di HARNESS.md | [ISI setelah diperiksa] |
 | 27 Nov 2026 | Dzaki | Buat repo di GitHub, commit, dan push (Claude Code) | Repo privat lp-k04-50-masalah berisi kerangka TK1 | [ISI setelah diperiksa] |
+| 27 Nov 2026 | Dzaki | Kumpulkan 50 masalah lewat riset internet (Claude Code) | 50 baris dengan tautan sumber di 01-riset; panduan dan kriteria G1 disesuaikan | Dzaki menyatakan sudah memeriksa berkas nomor 1–10; anggota lain belum |

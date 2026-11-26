@@ -1,16 +1,18 @@
 # Masalah dari Dzaki Rizky Widiyarko (nomor 1–10)
 
-Cara mengisi: lihat [panduan-wawancara.md](panduan-wawancara.md). Isi hanya dari narasumber atau pengamatan sendiri. Tanpa nama dan nomor HP orang. Bukti disimpan di `bukti/`.
+Cara mengumpulkan: riset internet berbantuan AI (27 Nov 2026), lihat [panduan](panduan-wawancara.md). Kolom diisi hanya dari isi sumber.
 
-| No | Masalah | Siapa yang mengalami | Seberapa sering | Bukti | Cara mengatasi sekarang | Solusi yang sudah ada (rating, biaya) |
-|---|---|---|---|---|---|---|
-| 1 | | | | | | |
-| 2 | | | | | | |
-| 3 | | | | | | |
-| 4 | | | | | | |
-| 5 | | | | | | |
-| 6 | | | | | | |
-| 7 | | | | | | |
-| 8 | | | | | | |
-| 9 | | | | | | |
-| 10 | | | | | | |
+**Status:** isi diperiksa Dzaki (27 Nov 2026). Tangkapan layar belum diunggah ke `bukti/`.
+
+| No | Masalah | Siapa yang mengalami | Seberapa sering | Bukti (sumber, tangkapan layar, catatan) | Cara mengatasi sekarang | Solusi yang sudah ada (rating, biaya) | Cek |
+|---|---|---|---|---|---|---|---|
+| 1 | Sumber air mengering sehingga rumah tangga kesulitan air bersih | Warga satu RT di Meteseh, Tembalang (36 KK) | Sejak akhir Juli 2026 | [Beritajateng.tv, 18 Agu 2026](https://beritajateng.tv/dua-bulan-warga-meteseh-kesulitan-air-bpbd-kota-semarang-dropping-5-000-liter/); [Disway Jateng, 18 Agu 2026](https://jateng.disway.id/disway-semarang/read/722396/warga-meteseh-semarang-mulai-krisis-air-bersih-sejak-juli-2026). Layar: `bukti/dzaki-1.jpg` | Bantuan tangki BPBD, beli air galon, hemat air, mencuci di sungai | Call Center BPBD 112 | [x] |
+| 2 | Drainase tersumbat atau tertutup sehingga jalan tergenang saat hujan deras | Warga dan pengguna jalan sekitar Undip Tembalang | Disebut sering saat hujan deras | [Indonesiana, opini, 27 Apr 2019](https://www.indonesiana.id/read/110493/drainase-tak-berfungsi-sekitar-undip-tembalang-rawan-banjir). Layar: `bukti/dzaki-2.jpg`. **LAMA (2019), cek kondisi sekarang** | Tidak disebut di sumber | Tidak disebut di sumber | [x] |
+| 3 | Halte BRT tidak sejajar pintu bus setelah jalan ditinggikan, berisiko terpeleset | Penumpang Trans Semarang, terutama disabilitas, lansia, perempuan, pelajar | Sejak proyek peninggian jalan | [Kompas, 14 Jan 2026](https://regional.kompas.com/read/2026/01/14/122914578/halte-brt-trans-semarang-tak-sejajar-bus-usai-betonisasi-penumpang-bisa). Layar: `bukti/dzaki-3.jpg` | Minta petugas memegangi saat naik | Tidak disebut di sumber | [x] |
+| 4 | Bus tidak berhenti di halte karena penuh | Penumpang Trans Semarang di Halte Milo | Kejadian 25 Sep 2026; frekuensi tidak disebut | [Ayo Semarang, 28 Sep 2026](https://www.ayosemarang.com/semarang-raya/7717689734/maki-penumpang-sampai-trauma-petugas-trans-semarang-dipecat-usai-umpat-penumpang). Layar: `bukti/dzaki-4.jpg`. **BUKTI LEMAH: satu kejadian** | Tidak disebut di sumber | Tidak disebut di sumber | [x] |
+| 5 | Kartu gratis Trans Semarang hanya bisa diperpanjang hari Sabtu, di luar itu bayar tarif umum | Pelajar dan mahasiswa pemegang kartu | Menunggu sampai sepekan | [LaporGub, aduan, 4 Mar 2026](https://laporgub.jatengprov.go.id/detail/LGWP25984224.html). Layar: `bukti/dzaki-5.jpg`. **Aduan SUDAH DIJAWAB: perpanjangan disebut jadi setiap hari** | Menunggu jadwal, bayar tarif umum | Layanan perpanjangan Dishub | [x] |
+| 6 | Iklan kos tidak menggambarkan sikap pemilik; pemilik lambat menanggapi keluhan | Mahasiswa penghuni kos | Tidak disebut di sumber | [Mojok, opini, 8 Agu 2026](https://mojok.co/terminal/pemilik-kos-nggak-problematik-seharusnya-tercantum-dalam-brosur/). Layar: `bukti/dzaki-6.jpg`. **OPINI, lokasi tidak disebut** | Saran penulis: coba 3 bulan sebelum kontrak panjang | Tidak disebut di sumber | [x] |
+| 7 | Debu tambang dan truk masuk rumah serta mengganggu pernapasan | Warga dekat Brown Canyon, Tembalang | Setiap hari | [Mojok, opini, 4 Jun 2026](https://mojok.co/terminal/penderitaan-tinggal-dekat-wisata-brown-canyon-semarang/). Layar: `bukti/dzaki-7.jpg`. **OPINI** | Membersihkan rumah setiap hari | Tidak disebut di sumber | [x] |
+| 8 | Lahan bekas tambang memicu banjir yang membawa material ke permukiman | Warga dekat Brown Canyon, Tembalang | Setiap hujan deras | [Mojok, opini, 4 Jun 2026](https://mojok.co/terminal/penderitaan-tinggal-dekat-wisata-brown-canyon-semarang/). Layar: `bukti/dzaki-8.jpg`. **OPINI** | Tidak disebut di sumber | Tidak disebut di sumber | [x] |
+| 9 | Sampah menumpuk melebihi kapasitas TPS | Warga sekitar TPS Muktiharjo Kidul, Pedurungan | Selama musim hujan | [Humas Pemprov Jateng, 19 Jan 2026](https://jatengprov.go.id/beritadaerah/pemkot-semarang-gerak-cepat-tangani-persoalan-sampah/). Layar: `bukti/dzaki-9.jpg`. **Sumber humas pemerintah** | Pemkot menambah armada, alat berat, dan ritasi | Tidak disebut di sumber | [x] |
+| 10 | Banjir membuat motor mogok dan jalan macet panjang | Pengendara di jalur Pantura Kaligawe, Genuk | Kejadian 16 Feb 2026 | [Kabar Jateng Terkini, 16 Feb 2026](https://kabarjatengterkini.com/2026/02/16/banjir-di-kaligawe-genuk-sebabkan-kemacetan-hingga-15-km/). Layar: `bukti/dzaki-10.jpg` | Pengalihan jalur dan pengaturan lalu lintas oleh polisi | Tidak disebut di sumber | [x] |

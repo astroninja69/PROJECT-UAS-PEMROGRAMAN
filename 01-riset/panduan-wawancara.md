@@ -1,5 +1,15 @@
 # Panduan Mengumpulkan 10 Masalah per Orang
 
+## Metode yang dipakai: riset internet (diputuskan 27 Nov 2026)
+
+1. Sumber: berita, kanal aduan resmi, dan tulisan pengalaman yang bisa dibuka publik; diutamakan Semarang dan sekitarnya.
+2. AI mencari dan merangkum; kolom yang tidak ada di sumber ditulis "Tidak disebut di sumber".
+3. Tiap anggota membuka tautan, memeriksa isi, mengambil tangkapan layar bertanggal (buramkan nama dan wajah), dan commit berkasnya sendiri.
+4. Sumber bertanda OPINI, LAMA, atau BUKTI LEMAH sebaiknya diganti dengan pengamatan sendiri atau sumber lebih kuat.
+5. Tanpa scraping massal.
+
+Bagian wawancara di bawah dipakai bila ada pengamatan atau validasi langsung (wajib berupa wawancara atau form di TK2).
+
 ## Pemberitahuan (bacakan sebelum bertanya)
 
 > "Saya mahasiswa Bisnis Digital FEB Undip, sedang mengerjakan tugas kuliah. Saya ingin mencatat kendala yang Anda alami. Nama dan nomor HP tidak dicantumkan. Catatan dan foto hanya dipakai untuk tugas ini, disimpan di repo kelompok, dan sebagian bisa diolah dengan bantuan AI. Anda boleh menolak atau berhenti kapan saja. Boleh saya catat dan foto buktinya?"

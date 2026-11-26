@@ -7,7 +7,7 @@ Tanggal disepakati: [ISI]
 
 | Kode | Gugur bila | Cara menguji |
 |---|---|---|
-| G1 | Tidak ada yang mau membayar atau memakai | Narasumber tidak menyatakan mau memakai atau membayar |
+| G1 | Tidak ada yang mau membayar atau memakai | Tidak ada tanda orang mengeluarkan uang atau waktu untuk mengatasinya, atau tidak ada pihak yang masuk akal menjadi pengguna produk |
 | G2 | Butuh izin khusus (kesehatan, keuangan) | Mengolah data kesehatan atau mengelola uang orang |
 | G3 | Tidak mungkin dibangun dalam satu bulan | Butuh perangkat keras atau integrasi yang tidak bisa kami buat |
 | G4 | Sudah ada solusi gratis yang bagus tanpa celah | Tidak ditemukan keluhan atau kekurangan yang berarti |
