@@ -1,1 +1,1 @@
-Simpan foto, kutipan, dan tangkapan layar di sini. Format nama: `<nama>-<nomor>.jpg`. Buramkan data pribadi sebelum commit.
+Tangkapan layar sumber, format `dzaki-<nomor>.jpg`. Diambil otomatis 27 Nov 2026 lalu dipotong ke bagian judul dan tanggal supaya foto orang tidak ikut. Sebagian tanggal terpotong atau tertutup iklan; cocokkan dengan tautan. Belum ada: nomor 4, 23.
