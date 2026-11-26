@@ -20,6 +20,9 @@ Dari minimal 50 masalah nyata di sekitar, saring ke sekitar 20 calon bisnis (TK1
 
 - `00-admin/` anggota dan alur kerja
 - `01-riset/` masalah per anggota, `bukti/`, `saring-20.md`
+- `02-penilaian/` riset pesaing, matriks, validasi, Top 5
+- `03-pemasaran/` merek, akun, kalender, metrik, template landing page
+- `produk-1/` sampai `produk-5/` satu folder per produk
 - Akar repo: `README.md`, `KENAPA-KAMI.md`, `HARNESS.md`, `SKILL-TERPASANG.md`, `LOG-AI.md`
 
 ## Log AI
