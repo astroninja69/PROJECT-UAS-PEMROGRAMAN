@@ -16,7 +16,8 @@ TK1 dikerjakan oleh Dzaki. Berkas masalah anggota lain masih kosong.
 | TK1 | [masalah-dzaki-umkm.md](01-riset/masalah-dzaki-umkm.md) (nomor 21–30) | Dzaki | Belum diperiksa |
 | TK1 | [masalah-dzaki-kampus.md](01-riset/masalah-dzaki-kampus.md) (nomor 31–40) | Dzaki | Belum diperiksa |
 | TK1 | [masalah-dzaki-transport.md](01-riset/masalah-dzaki-transport.md) (nomor 41–50) | Dzaki | Belum diperiksa |
-| TK1 | [saring-20.md](01-riset/saring-20.md) (20 lolos) | Dzaki | Selesai, belum diuji ke pengguna |
+| TK1 | [masalah-dzaki-saas.md](01-riset/masalah-dzaki-saas.md) (nomor 51–55) | Dzaki | Belum diperiksa |
+| TK1 | [saring-20.md](01-riset/saring-20.md) (20 lolos, syarat SaaS) | Dzaki | Selesai, belum diuji ke pengguna |
 | TK1 | [KENAPA-KAMI.md](KENAPA-KAMI.md) v1 | Dzaki | Terisi; sebagian biaya tidak tercantum di sumber |
 
 Batas waktu: Release `tugas-1` paling lambat **23.59 WIB, sehari sebelum pertemuan 2**.

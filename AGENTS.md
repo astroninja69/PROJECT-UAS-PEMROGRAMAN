@@ -16,6 +16,10 @@ Dari minimal 50 masalah nyata di sekitar, saring ke sekitar 20 calon bisnis (TK1
 - Jangan force push, memindah tag, atau menghapus tag yang sudah terbit.
 - Kunci yang terlanjur ter-commit dianggap bocor: cabut, buat baru, catat di `LOG-AI.md`.
 
+## Syarat produk
+
+Produk harus berbentuk SaaS: layanan web yang dipakai berulang, ada akun pengguna, dan masuk akal dibayar berlangganan (arahan dosen).
+
 ## Struktur folder
 
 - `00-admin/` anggota dan alur kerja
