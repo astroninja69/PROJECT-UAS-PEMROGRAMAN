@@ -15,7 +15,7 @@ TK1 dikerjakan oleh Kelompok. Berkas masalah anggota lain masih kosong.
 | TK1 | [masalah-pedagang.md](01-riset/masalah-dzaki-pedagang.md) (nomor 11–20) | Rama | Selesai |
 | TK1 | [masalah-umkm.md](01-riset/masalah-dzaki-umkm.md) (nomor 21–30) | Doni | Selesai |
 | TK1 | [masalah-kampus.md](01-riset/masalah-dzaki-kampus.md) (nomor 31–40) | Pras | Selesai |
-| TK1 | [masalah-transport.md](01-riset/masalah-dzaki-transport.md) (nomor 41–50) | Selesai |
+| TK1 | [masalah-transport.md](01-riset/masalah-dzaki-transport.md) (nomor 41–50) | Rama | Selesai |
 | TK1 | [masalah-saas.md](01-riset/masalah-dzaki-saas.md) (nomor 51–55) | Radli | Selesai |
 | TK1 | [saring-20.md](01-riset/saring-20.md) (20 lolos, syarat SaaS) | Dzaki | Selesai |
 | TK1 | [KENAPA-KAMI.md](KENAPA-KAMI.md) v1 | Dzaki | Terisi; sebagian biaya tidak tercantum di sumber |
