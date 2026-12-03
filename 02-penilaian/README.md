@@ -25,7 +25,7 @@
 
 Paling lambat 23.59 WIB, sehari sebelum pertemuan 3.
 
-- [ ] Riset pesaing dengan tangkapan layar di `bukti/`
+- [x] Riset pesaing dengan tangkapan layar di `bukti/` (ulasan bintang 1–3 belum dibaca)
 - [ ] Matriks putaran 1 dan akhir, tautan Sheets asli dicantumkan
 - [ ] Ringkasan validasi tanpa data pribadi
 - [ ] Uji sensitivitas dan keputusan Top 5
