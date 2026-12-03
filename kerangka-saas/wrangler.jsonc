@@ -1,0 +1,17 @@
+{
+  "name": "kerangka-saas",
+  "main": "src/index.js",
+  "compatibility_date": "2026-11-01",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "kerangka-saas",
+      // Untuk uji lokal nilai ini dibiarkan. Sebelum deploy: wrangler d1 create kerangka-saas, lalu ganti dengan id yang diberikan.
+      "database_id": "00000000-0000-0000-0000-000000000000"
+    }
+  ],
+  "vars": {
+    "MODE": "sandbox",
+    "SUMOPOD_BASE": "https://api-pay-sandbox.sumopod.com"
+  }
+}
