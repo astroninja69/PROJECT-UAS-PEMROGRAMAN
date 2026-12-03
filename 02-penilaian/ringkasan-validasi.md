@@ -37,8 +37,17 @@ Kemauan membayar: 6 dari 9 memilih Rp25.000–50.000 dan 3 dari 9 kurang dari Rp
 
 ## Skor yang berubah
 
-Belum ada: **matriks putaran 1 belum diisi**, jadi belum ada skor lama yang bisa diubah. Isi dulu sheet `Putaran1` di [matriks.xlsx](matriks.xlsx), lalu catat perubahan skor di sini dengan alasan dan jumlah responden.
+Skor putaran 1 dan revisi dicatat di [matriks.xlsx](matriks.xlsx) (sheet `Putaran1` dan `Akhir`).
 
 | Kandidat | Kriteria | Skor lama → baru | Alasan (jumlah responden) |
 |---|---|---|---|
-| | | | |
+| 16 Pre-order | Kesediaan membayar | 2 → 3 | Form A: 3 responden mau membayar sampai Rp50rb, berguna 4–5 |
+| 23 Pengingat laundry | Besar masalah | 3 → 2 | Form B: cucian tak diambil di bawah 5 persen (2) atau tidak tahu (1) |
+| 23 Pengingat laundry | Kesediaan membayar | 2 → 3 | Form B: 3 responden mau membayar sampai Rp50rb; 2 dari 3 sudah memakai aplikasi |
+| 26 Cek pesanan katering | Besar masalah | 3 → 2 | Form A: 2 dari 3 tidak pernah mengalami pesanan batal |
+| 26 Cek pesanan katering | Kesediaan membayar | 2 → 3 | Form A: 3 responden mau membayar sampai Rp50rb |
+| 30 Pencatat pesanan + DP | Besar masalah | 3 → 2 | Form A: 2 dari 3 tidak pernah mengalami pesanan batal |
+| 30 Pencatat pesanan + DP | Kesediaan membayar | 2 → 3 | Form A: 3 responden mau membayar sampai Rp50rb |
+| 51 Tagihan sewa kos | Kesediaan membayar | 2 → 4 | Form C: 3 dari 3 telat bayar sampai sekitar 1 bulan, 2 menyebut menagih paling merepotkan, semua mau membayar sampai Rp50rb |
+
+Kandidat lain (termasuk 24 dan 25 untuk laundry) tidak berubah karena jawaban tidak menyentuh aspek spesifiknya.
