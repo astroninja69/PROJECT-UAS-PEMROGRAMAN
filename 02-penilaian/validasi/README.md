@@ -20,6 +20,8 @@ Dibuat di akun Google Dzaki lewat skrip Apps Script, dengan pertanyaan yang sama
 
 Sheet jawaban (privat, hanya pemilik akun): https://docs.google.com/spreadsheets/d/1tBSfNk0994DTSlLC0jLKfpzJSmuZEGZTlnVmpcC_ICQ/edit
 
+Form tambahan untuk kandidat 28, 41, 31, dan 12 ada di [form-d-g.md](form-d-g.md).
+
 ## Cara memakai
 
 1. Buat satu Google Form per berkas. Salin pertanyaan apa adanya; **pemberitahuan data jadi bagian pertama**.

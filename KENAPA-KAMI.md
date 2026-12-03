@@ -24,3 +24,64 @@ Disusun Dzaki dengan bantuan AI. Biaya dikutip dari halaman resmi yang dibuka **
 | 53 | Jadwal dan tagihan les privat | [SPPKU](https://sppku.com/) | Mulai Rp100 ribuan per bulan | Rincian harga dijelaskan lewat WhatsApp | Sekolah, pesantren, dan lembaga kursus |
 | 54 | Booking salon dengan uang muka | [Bukujanji](https://www.bukujanji.com/id) | Mulai Rp249.000 per bulan per outlet | Ada biaya admin tergantung metode bayar | Outlet yang butuh sistem booking lengkap |
 | 55 | Catatan stok bahan untuk warung | [Qasir](https://www.qasir.id/) | Pro Rp699.000 per 12 bulan; Pro Plus Rp1.199.000 per 12 bulan | Hanya Android, belum ada versi iPhone | Usaha yang butuh kasir sekaligus riwayat stok |
+
+---
+
+# KENAPA-KAMI v2 (draf 3 Des 2026, Top 5 sementara)
+
+Struktur lengkap: minimal tiga alternatif per produk, termasuk cara manual. **Alternatif ketiga yang belum diteliti ditulis apa adanya.** Sumber pesaing: [riset-pesaing.md](02-penilaian/riset-pesaing.md); sumber responden: [ringkasan-validasi.md](02-penilaian/ringkasan-validasi.md) (3 responden per form A–C).
+
+## Tagihan sewa kos (nomor 51)
+
+| Alternatif | Biaya (sumber, tanggal cek) | Kelebihan | Kelemahan | Celah dari ulasan atau validasi |
+|---|---|---|---|---|
+| Buku dan pengingat chat | Gratis | Dipakai ketiga responden kos | Telat bayar sampai sekitar 1 bulan; 2 dari 3 menyebut menagih paling merepotkan | Form C R7–R9 |
+| Kos Manager | Gratis maksimal 3 kamar; Rp59.000 dan Rp99.000 per bulan (kosmanager.id, 3 Des 2026) | Aplikasi iOS dan Android, ekspor PDF dan Excel | Paket gratis tanpa ekspor dan email tagihan | Ulasan belum dibaca |
+| Alternatif ketiga | belum diteliti | | | |
+
+- **Alasan kami dibuat:** 3 dari 3 pemilik kos mau membayar sampai Rp50.000 per bulan dan belum ada yang memakai aplikasi.
+- **Kapan alternatif lebih baik:** kos 1–3 kamar (gratis), atau pemilik yang butuh aplikasi seluler.
+
+## Kalkulator margin marketplace (nomor 28)
+
+| Alternatif | Biaya (sumber, tanggal cek) | Kelebihan | Kelemahan | Celah dari ulasan atau validasi |
+|---|---|---|---|---|
+| Menghitung kira-kira atau di lembar kerja | Gratis | Fleksibel | Biaya platform berlapis (hingga 30 persen menurut Katadata 2026) | Belum divalidasi (form D) |
+| BigSeller | Halaman menyebut gratis; harga belum dibuka (bigseller.com, 3 Des 2026) | Kelola pesanan dan stok banyak marketplace | Kalkulator margin tidak disebut di halaman utama | Ulasan belum dibaca |
+| Alternatif ketiga | belum diteliti | | | |
+
+- **Alasan kami dibuat:** biaya marketplace menekan margin seller kecil; **belum ada responden**.
+- **Kapan alternatif lebih baik:** seller yang butuh kelola pesanan dan stok sekaligus.
+
+## Pesanan dan uang muka (gabungan nomor 16, 26, 30)
+
+| Alternatif | Biaya (sumber, tanggal cek) | Kelebihan | Kelemahan | Celah dari ulasan atau validasi |
+|---|---|---|---|---|
+| WhatsApp dan buku | Gratis | Dipakai ketiga responden | Pencatatan manual; satu responden menerima hanya DP | Form A R1–R3 |
+| Google Forms | Halaman tidak mencantumkan harga (workspace.google.com, 27 Nov 2026) | Hasil ke Spreadsheet | Tidak menyebut pembayaran atau uang muka | Ulasan belum dibaca |
+| OrderOnline | Rp149rb, Rp249rb, Rp499rb per bulan; 3 persen biaya transaksi di Personal (orderonline.id, 27 Nov 2026) | Form order, kurir COD, laporan | Uang muka tidak disebut | Ulasan belum dibaca |
+
+- **Alasan kami dibuat:** 3 responden mau membayar sampai Rp50.000, tetapi 2 dari 3 jarang mengalami pesanan batal sehingga masalah utamanya belum terkonfirmasi.
+- **Kapan alternatif lebih baik:** penjual dengan pesanan sedikit dan dikenal (cukup WhatsApp).
+
+## Pendapatan bersih ojol (nomor 41)
+
+| Alternatif | Biaya (sumber, tanggal cek) | Kelebihan | Kelemahan | Celah dari ulasan atau validasi |
+|---|---|---|---|---|
+| Kira-kira di kepala atau buku | Gratis | Tanpa aplikasi | Potongan aplikasi sulit dipastikan (Kompas dan Jatengnews 2026) | Belum divalidasi (form E) |
+| Catat Duit Ojol | Fitur inti gratis, ada iklan (Google Play, 3 Des 2026) | Offline, servis, cicilan, rating 4,8 | Pengguna meminta jenis order tambahan, catatan pengeluaran, menu edit | Ulasan Play 27 Nov |
+| Alternatif ketiga | belum diteliti (ada beberapa aplikasi serupa di hasil pencarian Play) | | | |
+
+- **Alasan kami dibuat:** banyak berita Semarang 2026 tentang potongan dan pendapatan; **belum ada responden**.
+- **Kapan alternatif lebih baik:** pengemudi yang cukup dengan catatan gratis dan offline.
+
+## Kas panitia dan draf LPJ (nomor 31)
+
+| Alternatif | Biaya (sumber, tanggal cek) | Kelebihan | Kelemahan | Celah dari ulasan atau validasi |
+|---|---|---|---|---|
+| Buku atau grup WhatsApp | Gratis | Sudah biasa | Nota tercecer; LPJ sering direvisi (opini Mojok 2019, bukan data baru) | Belum divalidasi (form F) |
+| Google Spreadsheet | Gratis dengan akun Google (workspace.google.com, 3 Des 2026) | Kolaboratif | Template LPJ dan nota tidak disebut | Ulasan belum dibaca |
+| Alternatif ketiga | belum diteliti | | | |
+
+- **Alasan kami dibuat:** masalah dari dua opini 2019; **belum ada responden**.
+- **Kapan alternatif lebih baik:** panitia yang sudah nyaman dengan lembar kerja.
