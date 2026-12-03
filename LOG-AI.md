@@ -10,3 +10,4 @@
 | 27 Nov 2026 | Dzaki | Saring 50 masalah, ambil tangkapan layar, riset pesaing 20 kandidat (Claude Code) | saring-20.md (20 lolos), 01-riset/bukti, KENAPA-KAMI.md v1 | Belum diperiksa |
 | 27 Nov 2026 | Dzaki | Lengkapi TK1: pasang dan uji 2 skill, uji sambungan Sheets, cek pesaing, lengkapi bukti (Claude Code) | SKILL-TERPASANG.md, HARNESS.md, KENAPA-KAMI.md, 50 tangkapan layar | Dzaki menyetujui unduhan skill dan pembuatan spreadsheet; isi belum diperiksa |
 | 27 Nov 2026 | Dzaki | Sesuaikan dengan syarat SaaS: kriteria G7, 5 masalah pengganti, pesaing, bukti (Claude Code) | 55 masalah, 20 lolos; KENAPA-KAMI.md dan saring-20.xlsx diperbarui | Dzaki menyampaikan arahan dosen dan menyetujui penyesuaian; isi belum diperiksa |
+| 3 Des 2026 | Dzaki | Susun 3 form validasi calon pengguna dan pesan ajakan (Claude Code) | 02-penilaian/validasi/ | Belum dipakai ke responden; isi belum diperiksa |

@@ -8,7 +8,7 @@
 2. [Aturan pemenang](aturan-pemenang.md): sepakati dan commit sebelum pemasaran dimulai.
 3. [Riset pesaing](riset-pesaing.md): sekitar 4 kandidat per orang.
 4. Sheet `Putaran1`: skor 1 sampai 5 per sel, tiap skor disertai alasan yang merujuk bukti.
-5. [Form validasi](form-validasi.md) untuk 8 teratas: 3 sampai 5 calon pengguna per kandidat, lalu [ringkasan validasi](ringkasan-validasi.md).
+5. [Form validasi](form-validasi.md) dan [tiga form siap pakai](validasi/README.md) untuk 8 teratas: 3 sampai 5 calon pengguna per kandidat, lalu [ringkasan validasi](ringkasan-validasi.md).
 6. Sheet `Akhir`: isi kolom Revisi hanya untuk skor yang berubah karena validasi, beserta alasannya.
 7. [Uji sensitivitas](uji-sensitivitas.md) dari sheet `Sensitivitas`.
 8. [Keputusan Top 5](keputusan-top5.md) dan [KENAPA-KAMI v2](template-kenapa-kami-v2.md).
