@@ -18,7 +18,7 @@ Mulai dengan [pemberitahuan data](README.md#pemberitahuan-data-bagian-pertama-se
 
 ## Bagian 3: kebutuhan
 
-9. Dari yang berikut, mana yang paling memakan waktu? *(urutkan: mencatat nota, menghubungi pelanggan, menagih sisa pembayaran, menghitung omzet, mengatur antar jemput, mengawasi karyawan, lainnya: ...)*
+9. Dari yang berikut, mana yang paling memakan waktu? *(pilih satu: mencatat nota, menghubungi pelanggan, menagih sisa pembayaran, menghitung omzet, mengatur antar jemput, mengawasi karyawan, lainnya: ...)*
 10. Alat atau aplikasi apa yang pernah Anda coba, dan mengapa berhenti atau tetap memakainya? *(jawaban singkat)*
 
 ## Bagian 4: tanggapan

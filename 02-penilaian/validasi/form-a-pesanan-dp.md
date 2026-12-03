@@ -18,7 +18,7 @@ Mulai dengan [pemberitahuan data](README.md#pemberitahuan-data-bagian-pertama-se
 
 ## Bagian 3: kebutuhan
 
-9. Dari yang berikut, mana yang paling merepotkan? *(urutkan: rekap pesanan, menagih pembayaran, mengecek bukti transfer, mengingatkan pembeli, memastikan pesanan asli, lainnya: ...)*
+9. Dari yang berikut, mana yang paling merepotkan? *(pilih satu: rekap pesanan, menagih pembayaran, mengecek bukti transfer, mengingatkan pembeli, memastikan pesanan asli, lainnya: ...)*
 10. Alat apa yang Anda pakai untuk itu sekarang, dan apa kekurangannya? *(jawaban singkat, boleh "tidak pakai apa-apa")*
 
 ## Bagian 4: tanggapan

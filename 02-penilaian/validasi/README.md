@@ -8,6 +8,18 @@ Tiga form untuk tiga kandidat produk SaaS. Tujuannya menguji tebakan awal, bukan
 | [B](form-b-laundry.md) | Pengelolaan laundry (23, 24, 25) | Pemilik atau penjaga laundry |
 | [C](form-c-kos.md) | Tagihan sewa kos (51) | Pemilik atau pengelola kos |
 
+## Form yang sudah dibuat (3 Des 2026)
+
+Dibuat di akun Google Dzaki lewat skrip Apps Script, dengan pertanyaan yang sama seperti berkas di folder ini (pertanyaan "urutkan" dijadikan "pilih satu" karena Google Form tidak punya urutan peringkat). Jawaban dari ketiganya masuk ke satu Google Sheet privat; **jangan salin jawaban asli ke repo**.
+
+| Form | Tautan untuk responden |
+|---|---|
+| A: Pesanan dan uang muka | https://docs.google.com/forms/d/e/1FAIpQLScfOMm4luNi6oKDmjytkAyf3EmNFofUh2sm40HN5pG0jNpBXQ/viewform |
+| B: Laundry | https://docs.google.com/forms/d/e/1FAIpQLSfA9MPyopfgV1pmalO5CUkcHGGNT1i8bawRPrlhVIs3JhCzlA/viewform |
+| C: Sewa kos | https://docs.google.com/forms/d/e/1FAIpQLSfZS0N431Pdx-NNDFqzNGzf8Qb7l_pZojaSunAL0-_tXwd7jg/viewform |
+
+Sheet jawaban (privat, hanya pemilik akun): https://docs.google.com/spreadsheets/d/1tBSfNk0994DTSlLC0jLKfpzJSmuZEGZTlnVmpcC_ICQ/edit
+
 ## Cara memakai
 
 1. Buat satu Google Form per berkas. Salin pertanyaan apa adanya; **pemberitahuan data jadi bagian pertama**.

@@ -18,7 +18,7 @@ Mulai dengan [pemberitahuan data](README.md#pemberitahuan-data-bagian-pertama-se
 
 ## Bagian 3: kebutuhan
 
-9. Dari yang berikut, mana yang paling merepotkan? *(urutkan: mencatat pembayaran, menagih, menghitung listrik dan air, mengurus penghuni yang keluar, memberi bukti pembayaran, lainnya: ...)*
+9. Dari yang berikut, mana yang paling merepotkan? *(pilih satu: mencatat pembayaran, menagih, menghitung listrik dan air, mengurus penghuni yang keluar, memberi bukti pembayaran, lainnya: ...)*
 10. Pernahkah Anda memakai aplikasi pengelola kos? Mana, dan bagaimana pengalamannya? *(jawaban singkat, boleh "belum pernah")*
 
 ## Bagian 4: tanggapan
