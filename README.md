@@ -2,7 +2,7 @@
 
 Lab Pemrograman dan Kecerdasan Buatan, Kelompok 4.
 
-TK1 dikerjakan oleh Dzaki. Berkas masalah anggota lain masih kosong.
+TK1 dikerjakan oleh Kelompok. Berkas masalah anggota lain masih kosong.
 
 ## Papan Status
 
