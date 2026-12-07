@@ -2,7 +2,7 @@
 
 Cara mengumpulkan: riset internet berbantuan AI (27 Nov 2026), lihat [panduan](panduan-wawancara.md). Kolom diisi hanya dari isi sumber.
 
-**Status:** disusun Dzaki dengan bantuan AI (27 Nov 2026). **Diperiksa Doni dengan bantuan AI (7 Des 2026):** sepuluh tautan dibuka dan isi tiap baris cocok dengan sumbernya. Nomor 26 (Kompas) kini masuk Arsip berbayar; isi awalnya masih terbaca dan `bukti/dzaki-26.jpg` menjadi buktinya. Tangkapan layar diambil otomatis 27 Nov 2026 (judul dan tanggal, foto dipotong).
+**Status:** disusun Dzaki dengan bantuan AI (27 Nov 2026). **Dicek oleh Doni Sulistiyawan (7 Des 2026):** sepuluh tautan dibuka dan isi tiap baris cocok dengan sumbernya. Nomor 26 (Kompas) kini masuk Arsip berbayar; isi awalnya masih terbaca dan `bukti/dzaki-26.jpg` menjadi buktinya. Tangkapan layar diambil otomatis 27 Nov 2026 (judul dan tanggal, foto dipotong).
 
 | No | Masalah | Siapa yang mengalami | Seberapa sering | Bukti (sumber, tangkapan layar, catatan) | Cara mengatasi sekarang | Solusi yang sudah ada (rating, biaya) | Cek |
 |---|---|---|---|---|---|---|---|
