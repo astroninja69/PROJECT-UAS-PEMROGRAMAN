@@ -6,7 +6,7 @@ Tanpa nomor HP.
 |---|---|---|---|
 | Dzaki Rizky Widiyarko | 12010223140001 | astroninja69 | Ketua dan pengerjaan TK1 |
 | Muhammad Ramadhan Ardian Jamaludin | 12010223140076 | - | - |
-| Doni Sulistiyawan | 12010223140055 | - | - |
+| Doni Sulistiyawan | 12010223140055 | donisulis | Pemeriksa masalah nomor 21–30 (TK1) |
 | Radli Aqilla Rizkisyah Dunda | 12010223140050 | - | - |
 | Prasetyo Alfiyono | 12010223140006 | - | - |
 
