@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sisa Untung: hitung untung bersih per produk</title>
+<style>
+  :root { --warna: #1f4e78; --rugi: #b3261e; --untung: #1b7a3a; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, sans-serif; color: #1a1a1a; background: #f7f5ef; line-height: 1.5; }
+  main { max-width: 680px; margin: 0 auto; padding: 24px 16px 48px; }
+  h1 { margin: 0; color: var(--warna); font-size: 1.7rem; }
+  h2 { font-size: 1.1rem; margin: 28px 0 8px; color: var(--warna); }
+  .sub { margin: 4px 0 20px; color: #555; }
+  form { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 14px; }
+  label { display: flex; flex-direction: column; font-size: .9rem; gap: 4px; }
+  label.lebar { grid-column: 1 / -1; }
+  input { font: inherit; padding: 9px 10px; border: 1px solid #bbb; border-radius: 8px; background: #fff; }
+  .catatan { font-size: .8rem; color: #666; }
+  .hasil { margin-top: 18px; background: #fff; border-radius: 12px; padding: 16px; border: 1px solid #ddd; }
+  .hasil table { width: 100%; border-collapse: collapse; }
+  .hasil td { padding: 4px 0; }
+  .hasil td:last-child { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; padding-left: 12px; }
+  .daftar { overflow-x: auto; }
+  .daftar td.angka, .daftar th { white-space: nowrap; }
+  .besar { font-size: 1.3rem; font-weight: 700; }
+  .rugi { color: var(--rugi); } .untung { color: var(--untung); }
+  button { font: inherit; padding: 11px 14px; border-radius: 10px; border: 2px solid var(--warna); background: var(--warna); color: #fff; font-weight: 600; cursor: pointer; }
+  button.kedua { background: transparent; color: var(--warna); }
+  .tombol { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+  .daftar table { width: 100%; border-collapse: collapse; font-size: .9rem; background: #fff; }
+  .daftar th, .daftar td { padding: 6px 8px; border-bottom: 1px solid #e5e5e5; text-align: left; }
+  .daftar td.angka { text-align: right; font-variant-numeric: tabular-nums; }
+  .kosong { color: #666; font-size: .9rem; }
+  footer { margin-top: 32px; font-size: .8rem; color: #666; border-top: 1px solid #ccc; padding-top: 12px; }
+  @media (max-width: 520px) { form { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Sisa Untung</h1>
+  <p class="sub">Hitung untung bersih per produk setelah potongan marketplace, lalu simpan daftarnya supaya produk yang rugi kelihatan.</p>
+
+  <form id="f" autocomplete="off">
+    <label class="lebar">Nama produk
+      <input id="nama" placeholder="mis. Kaos polos hitam M" required>
+    </label>
+    <label>Platform (bebas diisi)
+      <input id="platform" placeholder="mis. Shopee">
+    </label>
+    <label>Harga jual (Rp)
+      <input id="harga" type="number" min="0" step="100" required>
+    </label>
+    <label>Modal per unit (Rp)
+      <input id="modal" type="number" min="0" step="100" value="0">
+    </label>
+    <label>Diskon atau voucher toko per unit (Rp)
+      <input id="diskon" type="number" min="0" step="100" value="0">
+    </label>
+    <label>Biaya admin (% dari harga setelah diskon)
+      <input id="admin" type="number" min="0" max="100" step="0.01" value="0">
+    </label>
+    <label>Biaya program, mis. gratis ongkir (%)
+      <input id="layanan" type="number" min="0" max="100" step="0.01" value="0">
+    </label>
+    <label>Biaya tetap per pesanan (Rp)
+      <input id="proses" type="number" min="0" step="50" value="0">
+    </label>
+    <label>Kemasan per unit (Rp)
+      <input id="kemasan" type="number" min="0" step="100" value="0">
+    </label>
+    <label>Iklan per unit terjual (Rp)
+      <input id="iklan" type="number" min="0" step="100" value="0">
+    </label>
+    <label>Target untung per unit (Rp)
+      <input id="target" type="number" min="0" step="100" value="0">
+    </label>
+    <p class="catatan lebar" style="grid-column:1/-1;margin:0">Isi persentase biaya sesuai yang tertulis di pusat penjual toko Anda. Besarnya berbeda per kategori dan program, dan bisa berubah sewaktu-waktu, jadi aplikasi ini tidak mengisinya otomatis.</p>
+  </form>
+
+  <div class="hasil" aria-live="polite">
+    <table>
+      <tr><td>Harga setelah diskon</td><td id="oNetto">Rp0</td></tr>
+      <tr><td>Total potongan marketplace</td><td id="oPotongan">Rp0</td></tr>
+      <tr><td>Dana diterima</td><td id="oDiterima">Rp0</td></tr>
+      <tr><td>Modal, kemasan, iklan</td><td id="oBiaya">Rp0</td></tr>
+      <tr><td class="besar">Untung bersih per unit</td><td class="besar" id="oUntung">Rp0</td></tr>
+      <tr><td>Margin dari harga jual</td><td id="oMargin">0%</td></tr>
+      <tr><td>Harga jual minimum untuk target untung</td><td id="oMin">-</td></tr>
+    </table>
+  </div>
+
+  <div class="tombol">
+    <button type="button" id="simpan">Simpan ke daftar</button>
+    <button type="button" class="kedua" id="ekspor">Unduh daftar (CSV)</button>
+    <button type="button" class="kedua" id="hapusSemua">Hapus daftar</button>
+  </div>
+
+  <section class="daftar">
+    <h2>Daftar produk tersimpan</h2>
+    <p class="kosong" id="kosong">Belum ada produk. Daftar disimpan di peramban ini saja.</p>
+    <table id="tabel" hidden>
+      <thead><tr><th>Produk</th><th>Platform</th><th class="angka">Harga</th><th class="angka">Untung/unit</th><th class="angka">Margin</th><th></th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <footer>
+    Versi pertama Produk 2, Kelompok 4 (Lab Pemrograman, Bisnis Digital FEB Undip). Data hanya disimpan di peramban Anda dan tidak dikirim ke mana pun. Akun dan sinkronisasi menyusul lewat kerangka SaaS kelompok.
+  </footer>
+</main>
+<script>
+  const KUNCI = "sisa-untung-daftar-v1";
+  const rupiah = n => (n < 0 ? "-Rp" : "Rp") + Math.round(Math.abs(n)).toLocaleString("id-ID");
+  const angka = id => { const v = parseFloat(document.getElementById(id).value); return isFinite(v) && v > 0 ? v : 0; };
+
+  // Rumus inti (diuji di uji.mjs)
+  function hitung(x) {
+    const netto = Math.max(0, x.harga - x.diskon);
+    const persen = (x.admin + x.layanan) / 100;
+    const potongan = netto * persen + x.proses;
+    const diterima = netto - potongan;
+    const biaya = x.modal + x.kemasan + x.iklan;
+    const untung = diterima - biaya;
+    const margin = x.harga > 0 ? untung / x.harga : 0;
+    const min = persen < 1 ? (x.target + x.proses + biaya) / (1 - persen) + x.diskon : NaN;
+    return { netto, potongan, diterima, biaya, untung, margin, min };
+  }
+
+  function bacaForm() {
+    return {
+      nama: document.getElementById("nama").value.trim(),
+      platform: document.getElementById("platform").value.trim(),
+      harga: angka("harga"), modal: angka("modal"), diskon: angka("diskon"),
+      admin: angka("admin"), layanan: angka("layanan"), proses: angka("proses"),
+      kemasan: angka("kemasan"), iklan: angka("iklan"), target: angka("target")
+    };
+  }
+
+  function tampil() {
+    const h = hitung(bacaForm());
+    const set = (id, t) => document.getElementById(id).textContent = t;
+    set("oNetto", rupiah(h.netto));
+    set("oPotongan", rupiah(h.potongan));
+    set("oDiterima", rupiah(h.diterima));
+    set("oBiaya", rupiah(h.biaya));
+    set("oUntung", rupiah(h.untung));
+    set("oMargin", (h.margin * 100).toFixed(1).replace(".", ",") + "%");
+    set("oMin", isFinite(h.min) ? rupiah(Math.ceil(h.min / 100) * 100) : "-");
+    const u = document.getElementById("oUntung");
+    u.className = "besar " + (h.untung < 0 ? "rugi" : "untung");
+  }
+
+  function muat() { try { return JSON.parse(localStorage.getItem(KUNCI)) || []; } catch (e) { return []; } }
+  function tulis(d) { try { localStorage.setItem(KUNCI, JSON.stringify(d)); } catch (e) { alert("Daftar tidak bisa disimpan di peramban ini."); } }
+
+  function gambarDaftar() {
+    const d = muat();
+    const tb = document.querySelector("#tabel tbody");
+    tb.innerHTML = "";
+    document.getElementById("kosong").hidden = d.length > 0;
+    document.getElementById("tabel").hidden = d.length === 0;
+    d.forEach((p, i) => {
+      const h = hitung(p);
+      const tr = document.createElement("tr");
+      const sel = t => { const td = document.createElement("td"); td.textContent = t; return td; };
+      tr.append(sel(p.nama), sel(p.platform || "-"));
+      for (const t of [rupiah(p.harga), rupiah(h.untung), (h.margin * 100).toFixed(1).replace(".", ",") + "%"]) {
+        const td = sel(t); td.className = "angka"; tr.append(td);
+      }
+      if (h.untung < 0) tr.cells[3].classList.add("rugi");
+      const hapus = document.createElement("button");
+      hapus.textContent = "Hapus"; hapus.className = "kedua"; hapus.style.padding = "4px 8px";
+      hapus.onclick = () => { const x = muat(); x.splice(i, 1); tulis(x); gambarDaftar(); };
+      const td = document.createElement("td"); td.append(hapus); tr.append(td);
+      tb.append(tr);
+    });
+  }
+
+  document.getElementById("f").addEventListener("input", tampil);
+  document.getElementById("simpan").onclick = () => {
+    const p = bacaForm();
+    if (!p.nama || !p.harga) { alert("Isi nama produk dan harga jual dulu."); return; }
+    const d = muat(); d.push(p); tulis(d); gambarDaftar();
+  };
+  document.getElementById("hapusSemua").onclick = () => {
+    if (muat().length && confirm("Hapus semua produk di daftar?")) { tulis([]); gambarDaftar(); }
+  };
+  document.getElementById("ekspor").onclick = () => {
+    const d = muat();
+    if (!d.length) { alert("Daftar masih kosong."); return; }
+    const kol = ["nama","platform","harga","modal","diskon","admin","layanan","proses","kemasan","iklan","untung_per_unit","margin_persen"];
+    const esc = v => '"' + String(v).replace(/"/g, '""') + '"';
+    const baris = d.map(p => { const h = hitung(p); return [p.nama,p.platform,p.harga,p.modal,p.diskon,p.admin,p.layanan,p.proses,p.kemasan,p.iklan,Math.round(h.untung),(h.margin*100).toFixed(2)].map(esc).join(","); });
+    const blob = new Blob([kol.join(",") + "\n" + baris.join("\n")], { type: "text/csv" });
+    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "sisa-untung.csv"; a.click();
+  };
+
+  tampil(); gambarDaftar();
+</script>
+</body>
+</html>
