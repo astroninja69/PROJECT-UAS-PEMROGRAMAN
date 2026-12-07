@@ -11,7 +11,7 @@ Lab Pemrograman dan Kecerdasan Buatan, Kelompok 4.
 | TK1 | Paket Dasar: [HARNESS.md](HARNESS.md), [AGENTS.md](AGENTS.md), [SKILL-TERPASANG.md](SKILL-TERPASANG.md), [LOG-AI.md](LOG-AI.md), [.gitignore](.gitignore), [anggota.md](00-admin/anggota.md) | [ISI] | Dikerjakan |
 | TK1 | [masalah-dzaki.md](01-riset/masalah-dzaki.md) (10/10) | Dzaki | Diperiksa |
 | TK1 | [masalah-ramadhan.md](01-riset/masalah-ramadhan.md) (0/10) | Ramadhan | Belum |
-| TK1 | [masalah-doni.md](01-riset/masalah-doni.md) (0/10) | Doni | Belum |
+| TK1 | [masalah-doni.md](01-riset/masalah-doni.md) (10/10) | Doni | Diisi Doni Sulistiyawan (7 Des 2026), riset internet berbantuan AI; sumber belum dicek |
 | TK1 | [masalah-radli.md](01-riset/masalah-radli.md) (0/10) | Radli | Belum |
 | TK1 | [masalah-prasetyo.md](01-riset/masalah-prasetyo.md) (0/10) | Prasetyo | Belum |
 | TK1 | [masalah-dzaki-pedagang.md](01-riset/masalah-dzaki-pedagang.md) (nomor 11–20) | Dzaki | Belum diperiksa |
