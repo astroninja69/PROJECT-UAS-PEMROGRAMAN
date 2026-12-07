@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Halaman produk</title>
+<style>
+  :root { --warna: #1f4e78; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, sans-serif; color: #1a1a1a; background: #f7f5ef; line-height: 1.6; }
+  main { max-width: 640px; margin: 0 auto; padding: 32px 16px; }
+  h1 { margin: 0 0 8px; color: var(--warna); font-size: 2rem; }
+  img { width: 100%; border-radius: 12px; margin: 16px 0; }
+  .harga { font-size: 1.5rem; font-weight: 700; }
+  .tombol { display: block; text-align: center; padding: 14px; margin: 12px 0; border-radius: 10px; border: 2px solid var(--warna); background: var(--warna); color: #fff; text-decoration: none; font-weight: 600; }
+  .tombol.kedua { background: transparent; color: var(--warna); }
+  .tombol[aria-disabled="true"] { background: #ccc; border-color: #ccc; color: #444; }
+  .data { font-size: .9rem; border-top: 1px solid #ccc; padding-top: 16px; margin-top: 24px; }
+  [hidden] { display: none; }
+</style>
+</head>
+<body>
+<main>
+  <h1 id="nama"></h1>
+  <p id="masalah"></p>
+  <p><strong>Fungsi inti:</strong> <span id="fungsi"></span></p>
+  <img id="gambar" alt="" hidden>
+  <p class="harga" id="harga"></p>
+  <p>Pra-pesan sekarang. Bila produk tidak dilanjutkan, uang dikembalikan penuh.</p>
+  <a class="tombol" id="prapesan">Pra-pesan</a>
+  <a class="tombol kedua" id="coba">Coba versi pertama</a>
+  <section class="data">
+    <strong>Data Anda</strong>
+    <p>Data yang diambil: <span id="dataApa"></span>. Untuk: menghubungi Anda soal produk ini. Dilihat oleh: anggota Kelompok 4 dan dosen. Dihapus: paling lambat akhir semester.</p>
+  </section>
+</main>
+<script>
+  // ISI bagian ini saja. Jangan menaruh kunci atau token apa pun di berkas ini.
+  const PRODUK = {
+    nama: "Sisa Untung",
+    masalah: "Biaya marketplace berlapis (admin, program gratis ongkir, biaya per pesanan, iklan, voucher) membuat banyak penjual baru tahu untungnya tipis, atau malah rugi, setelah dana cair.",
+    fungsi: "Hitung untung bersih per produk setelah semua potongan marketplace, simpan daftar produk Anda, dan lihat langsung mana yang rugi beserta harga jual minimumnya.",
+    harga: "Usulan Rp25.000 per bulan (masih diuji ke penjual)",
+    gambar: "",        // nama berkas gambar di folder yang sama
+    dataApa: "email dan jenis usaha",   // samakan dengan isian form
+    linkPrapesan: "",  // tautan form pra-pesan (data tersimpan di luar repo)
+    linkProduk: ""     // tautan versi pertama
+  };
+
+  const el = id => document.getElementById(id);
+  for (const k of ["nama", "masalah", "fungsi", "harga", "dataApa"]) {
+    el(k).textContent = PRODUK[k] || "[ISI " + k + "]";
+  }
+  if (PRODUK.nama) document.title = PRODUK.nama;
+  if (PRODUK.gambar) {
+    el("gambar").src = PRODUK.gambar;
+    el("gambar").alt = "Tampilan " + PRODUK.nama;
+    el("gambar").hidden = false;
+  }
+  for (const [id, url] of [["prapesan", PRODUK.linkPrapesan], ["coba", PRODUK.linkProduk]]) {
+    if (/^https:\/\//.test(url)) {
+      el(id).href = url;
+    } else {
+      el(id).setAttribute("aria-disabled", "true");
+      el(id).textContent += " (tautan belum diisi)";
+    }
+  }
+</script>
+</body>
+</html>
