@@ -30,7 +30,7 @@ Paling lambat 23.59 WIB, sehari sebelum pertemuan 3.
 - [ ] Ringkasan validasi tanpa data pribadi
 - [ ] Uji sensitivitas dan keputusan Top 5
 - [ ] Aturan pemenang
-- [ ] `KENAPA-KAMI.md` v2 untuk Top 5
+- [ ] `KENAPA-KAMI.md` v2 untuk Top 5 (draf: tiap produk sudah 3 alternatif atau lebih; belum disetujui)
 - [ ] Setiap kutipan ulasan cocok dengan tangkapan layarnya
 - [ ] Form validasi memuat pemberitahuan data
 - [ ] `LOG-AI.md` diperbarui
