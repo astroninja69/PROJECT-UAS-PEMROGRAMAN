@@ -1,0 +1,70 @@
+// KosTagih: pencatat tagihan sewa kos (Cloudflare Workers + D1, tanpa dependensi runtime).
+// Dibuat dengan bantuan AI.
+import { halaman, esc, rp } from "./ui.js";
+import { alih, daftar, masuk, keluar, hapusAkun, penggunaDariSesi } from "./akun.js";
+import { dasbor, buatTagihan, ubahLunas, halamanKamar, simpanKamar, hapusKamar, langgananAktif, GRATIS_KAMAR } from "./kos.js";
+import { PAKET, langganan, webhook } from "./bayar.js";
+
+const beranda = () => halaman("Beranda", `<h1>Tagihan kos tidak lagi tercecer</h1>
+<p>Catat kamar sekali, buat tagihan tiap bulan dengan satu tombol, lihat siapa yang telat, dan ingatkan lewat WhatsApp.</p>
+<p><a class="tombol" href="/daftar">Coba gratis sampai ${GRATIS_KAMAR} kamar</a></p>
+<div class="kartu"><h2>Paket Dasar</h2><p>${rp(PAKET.dasar.harga)} per ${PAKET.dasar.hari} hari, kamar tanpa batas.</p></div>
+<p class="catatan">Data yang disimpan: email, data kamar dan tagihan yang Anda isi (termasuk nama dan nomor WhatsApp penyewa bila diisi), dan riwayat pembayaran. Dipakai hanya untuk menjalankan layanan, dapat dilihat pengelola (Kelompok 4), dan bisa Anda hapus kapan saja dari menu Akun.</p>`);
+
+async function akun(req, env, url, u) {
+  const sampai = await langgananAktif(env, u.id);
+  const { results } = await env.DB.prepare("SELECT order_id, jumlah, status FROM pembayaran WHERE user_id = ? ORDER BY dibuat DESC LIMIT 5").bind(u.id).all();
+  const mode = env.MODE === "simulasi" ? `<p class="catatan">Mode SIMULASI (hanya lokal): tidak ada uang sungguhan.</p>` : env.MODE === "live" ? "" : `<p class="catatan">Mode Sandbox: pembayaran uji.</p>`;
+  const galat = { sandi: "Kata sandi salah.", kunci: "Terlalu banyak percobaan. Coba lagi dalam 15 menit." }[url.searchParams.get("galat")];
+  return halaman("Akun", `<h1>Akun</h1>${mode}<p>Masuk sebagai ${esc(u.email)}</p>
+<div class="kartu"><h2>Langganan</h2><p>${sampai ? `Aktif sampai ${new Date(sampai * 1000).toLocaleDateString("id-ID", { timeZone: "Asia/Jakarta" })}` : `Paket gratis (maksimal ${GRATIS_KAMAR} kamar)`}</p>
+<form method="post" action="/langganan/dasar"><button>Bayar ${rp(PAKET.dasar.harga)} untuk ${PAKET.dasar.hari} hari (QRIS)</button></form>
+<ul class="kecil">${results.map((b) => `<li>${esc(b.order_id)}: ${rp(b.jumlah)}, ${esc(b.status)}</li>`).join("") || "<li>Belum ada pembayaran</li>"}</ul></div>
+<div class="kartu"><form method="post" action="/keluar"><button class="garis">Keluar</button></form></div>
+<div class="kartu"><h2>Hapus akun</h2><p class="kecil">Semua kamar, tagihan, dan riwayat dihapus permanen.</p>${galat ? `<p class="galat">${galat}</p>` : ""}
+<form method="post" action="/akun/hapus"><label>Kata sandi<input name="sandi" type="password" required autocomplete="current-password"></label><button class="bahaya">Hapus akun</button></form></div>`, { masuk: true });
+}
+
+// Halaman yang butuh login: [metode, pola, penangan]
+const RUTE = [
+  ["GET", /^\/app$/, dasbor],
+  ["GET", /^\/kamar$/, halamanKamar],
+  ["GET", /^\/akun$/, akun],
+  ["POST", /^\/akun\/hapus$/, hapusAkun],
+  ["POST", /^\/kamar$/, (...a) => simpanKamar(...a)],
+  ["POST", /^\/kamar\/(\d+)$/, (req, env, url, u, id) => simpanKamar(req, env, url, u, Number(id))],
+  ["POST", /^\/kamar\/(\d+)\/hapus$/, (req, env, url, u, id) => hapusKamar(req, env, url, u, Number(id))],
+  ["POST", /^\/tagihan\/buat$/, buatTagihan],
+  ["POST", /^\/tagihan\/(\d+)\/lunas$/, (req, env, url, u, id) => ubahLunas(req, env, url, u, Number(id), true)],
+  ["POST", /^\/tagihan\/(\d+)\/batal$/, (req, env, url, u, id) => ubahLunas(req, env, url, u, Number(id), false)],
+  ["POST", /^\/langganan\/([a-z]+)$/, langganan],
+];
+
+export default {
+  async fetch(req, env) {
+    const url = new URL(req.url);
+    const p = url.pathname;
+    try {
+      if (p === "/webhook/sumopod") return await webhook(req, env);
+      // Tolak POST dari situs lain.
+      const asal = req.headers.get("origin");
+      if (req.method === "POST" && asal && asal !== url.origin) return new Response("asal tidak sah", { status: 403 });
+      if (p === "/") return beranda();
+      if (p === "/sehat") return Response.json({ ok: true });
+      if (p === "/daftar") return await daftar(req, env, url);
+      if (p === "/masuk") return await masuk(req, env, url);
+      if (p === "/keluar" && req.method === "POST") return await keluar(req, env, url);
+      for (const [metode, pola, tangani] of RUTE) {
+        const m = req.method === metode && p.match(pola);
+        if (!m) continue;
+        const u = await penggunaDariSesi(req, env);
+        if (!u) return alih("/masuk");
+        return await tangani(req, env, url, u, ...m.slice(1));
+      }
+      return halaman("Tidak ditemukan", "<h1>Tidak ditemukan</h1>", { status: 404 });
+    } catch (err) {
+      console.error("galat", err && err.message);
+      return halaman("Galat", "<h1>Terjadi galat</h1><p>Coba lagi nanti.</p>", { status: 500 });
+    }
+  },
+};
