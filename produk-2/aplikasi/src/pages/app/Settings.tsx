@@ -19,8 +19,16 @@ export default function Settings() {
   const [pwErr, setPwErr] = useState<{ old?: string; next?: string; again?: string }>({})
   const [busy, setBusy] = useState(false)
   const [confirm, setConfirm] = useState(false)
+  const [delPw, setDelPw] = useState('')
+  const [delErr, setDelErr] = useState<string>()
   const report = useReportExport()
   if (!user) return null
+
+  const closeConfirm = () => {
+    setConfirm(false)
+    setDelPw('')
+    setDelErr(undefined)
+  }
 
   const profileDirty = name.trim() !== user.name || shop.trim() !== user.shop
   const saveProfile = async (e: React.FormEvent) => {
@@ -138,26 +146,32 @@ export default function Settings() {
         </Card>
       </div>
 
-      <Modal open={confirm} onClose={() => setConfirm(false)} labelledBy="acc-del">
+      <Modal open={confirm} onClose={closeConfirm} labelledBy="acc-del">
         <h2 id="acc-del" className="pr-10 text-[20px] font-bold tracking-tight">
           Hapus akun {user.name}?
         </h2>
         <p className="mt-2 text-[14px] text-muted">Akun, {data.products.length} produk, tarif, dan seluruh riwayat dihapus permanen dari database. Tindakan ini tidak bisa dibatalkan.</p>
+        {!user.demo && (
+          <div className="mt-4">
+            <Field label="Kata sandi" type="password" autoComplete="current-password" value={delPw} onChange={(e) => setDelPw(e.target.value)} error={delErr} hint="Isi untuk memastikan ini memang kamu" />
+          </div>
+        )}
         <div className="mt-6 flex gap-2">
-          <Button block variant="secondary" onClick={() => setConfirm(false)}>
+          <Button block variant="secondary" onClick={closeConfirm}>
             Batal
           </Button>
           <Button
             block
             variant="danger"
             icon={<Trash2 size={16} />}
-            disabled={busy}
+            disabled={busy || (!user.demo && !delPw)}
             onClick={async () => {
               setBusy(true)
               try {
-                await deleteAccount()
+                await deleteAccount(delPw)
                 nav('/')
               } catch (err) {
+                setDelErr(err instanceof AuthError ? err.message : undefined)
                 toast({ tone: 'error', title: 'Akun gagal dihapus', text: err instanceof AuthError ? err.message : undefined })
               } finally {
                 setBusy(false)

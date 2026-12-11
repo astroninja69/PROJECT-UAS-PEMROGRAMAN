@@ -131,9 +131,10 @@ export async function login(emailRaw: string, password: string) {
   try {
     return settle(await api<Session>('auth/login', { method: 'POST', body: { email, password } }))
   } catch (e) {
-    // Email belum ada di server: mungkin akun lama yang dulu hanya tersimpan di browser ini.
-    if (e instanceof AuthError && e.status === 404) {
-      const migrated = await migrateLegacy(email, password)
+    // Gagal masuk: mungkin akun lama yang dulu hanya tersimpan di browser ini.
+    if (e instanceof AuthError && e.status === 401) {
+      // Gagal pindah (mis. email sudah ada di server) tetap tampil sebagai gagal masuk biasa.
+      const migrated = await migrateLegacy(email, password).catch(() => null)
       if (migrated) return migrated
     }
     throw e
@@ -183,8 +184,8 @@ export async function updateProfile(patch: { name: string; shop: string }): Prom
   return user
 }
 
-export async function deleteAccount(user: User) {
-  if (!user.demo) await api('account', { method: 'DELETE' })
+export async function deleteAccount(user: User, password: string) {
+  if (!user.demo) await api('account', { method: 'DELETE', body: { password } })
   cacheUser(null)
   remove(dataKey(user.id))
   remove(dirtyKey(user.id))
