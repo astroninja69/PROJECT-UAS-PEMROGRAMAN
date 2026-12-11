@@ -1,0 +1,9 @@
+name = "sisa-untung"
+pages_build_output_dir = "dist"
+compatibility_date = "2024-11-01"
+
+# Database gratis Cloudflare D1 (akun, sesi, data produk per pengguna).
+[[d1_databases]]
+binding = "DB"
+database_name = "sisa-untung-db"
+database_id = "d302e7e6-6bb9-4a0d-8a8f-e15da34e2250"
