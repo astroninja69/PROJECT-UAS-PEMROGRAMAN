@@ -1,6 +1,7 @@
 // Kamar, tagihan bulanan, dan pengingat.
 import { halaman, esc, rp } from "./ui.js";
 import { alih, formData, sekarang } from "./akun.js";
+import { donat, batang } from "./grafik.js";
 
 export const GRATIS_KAMAR = 3;
 
@@ -29,6 +30,13 @@ export function nomorWa(hp) {
   return /^62\d{8,13}$/.test(n) ? n : "";
 }
 
+const SEMBUR = ["#1f4fd1", "#0f8fb3", "#7a3fc4", "#b0468a", "#2f7d4f", "#a85a14"];
+const avatar = (nama) => {
+  const n = String(nama || "?");
+  const warna = SEMBUR[[...n].reduce((a, c) => a + c.charCodeAt(0), 0) % SEMBUR.length];
+  return `<span class="avatar" style="background:${warna}">${esc(n.replace(/^kamar\s+/i, "").slice(0, 2).toUpperCase())}</span>`;
+};
+
 export async function dasbor(req, env, url, u) {
   const bulanIni = hariIni().slice(0, 7);
   const periode = periodeSah(url.searchParams.get("periode")) ? url.searchParams.get("periode") : bulanIni;
@@ -46,21 +54,41 @@ export async function dasbor(req, env, url, u) {
     const pesan = `Halo ${t.penyewa || ""}, pengingat sewa ${t.nama} untuk ${namaPeriode(periode)} sebesar ${rp(t.jumlah)}, jatuh tempo ${tanggal(t.jatuh_tempo)}. Terima kasih.`.replace("Halo ,", "Halo,");
     const ingat = !t.lunas_pada && wa
       ? `<a class="tombol garis" target="_blank" rel="noopener noreferrer" href="https://wa.me/${wa}?text=${encodeURIComponent(pesan)}">Ingatkan lewat WhatsApp</a>` : "";
-    return `<div class="kartu baris"><div><b>${esc(t.nama)}</b> <span class="lencana ${status[0]}">${status[1]}</span><br>
-<span class="kecil">${esc(t.penyewa || "tanpa nama penyewa")} · jatuh tempo ${tanggal(t.jatuh_tempo)}</span><br><b>${rp(t.jumlah)}</b></div>
+    return `<div class="kartu baris ${status[0]}-k"><div class="orang">${avatar(t.nama)}<div><b>${esc(t.nama)}</b> <span class="lencana ${status[0]}">${status[1]}</span><br>
+<span class="kecil">${esc(t.penyewa || "tanpa nama penyewa")} · jatuh tempo ${tanggal(t.jatuh_tempo)}</span><br><b>${rp(t.jumlah)}</b></div></div>
 <div class="aksi">${ingat}<form class="sebaris" method="post" action="/tagihan/${t.id}/${t.lunas_pada ? "batal" : "lunas"}">
 <button class="${t.lunas_pada ? "garis" : ""}">${t.lunas_pada ? "Batalkan lunas" : "Tandai lunas"}</button></form></div></div>`;
   }).join("");
 
-  const kosong = kamar.n === 0
-    ? `<div class="kartu"><h2>Mulai dari kamar</h2><p>Tambahkan kamar dan nominal sewanya dulu.</p><a class="tombol" href="/kamar">Tambah kamar</a></div>`
-    : results.length === 0 ? `<div class="kartu"><p>Belum ada tagihan untuk ${namaPeriode(periode)}.</p></div>` : "";
+  const kosong = results.length === 0 ? `<div class="kartu"><p>Belum ada tagihan untuk ${namaPeriode(periode)}.</p></div>` : "";
+
+  const lunas = jumlah((t) => t.lunas_pada);
+  const nunggak = jumlah(telat);
+  const belum = jumlah((t) => !t.lunas_pada) - nunggak;
+  const total = lunas + belum + nunggak;
+  const awal = geser(periode, -5);
+  const riwayat = await env.DB.prepare(
+    `SELECT periode, SUM(CASE WHEN lunas_pada IS NOT NULL THEN jumlah ELSE 0 END) AS lunas, SUM(CASE WHEN lunas_pada IS NULL THEN jumlah ELSE 0 END) AS belum
+     FROM tagihan WHERE user_id = ? AND periode BETWEEN ? AND ? GROUP BY periode`
+  ).bind(u.id, awal, periode).all();
+  const enam = Array.from({ length: 6 }, (_, i) => {
+    const p = geser(awal, i);
+    return riwayat.results.find((r) => r.periode === p) || { periode: p, lunas: 0, belum: 0 };
+  });
+
+  // Belum ada kamar: tampilkan langkah awal, bukan diagram kosong.
+  if (kamar.n === 0) return halaman("Tagihan", `<div class="pahlawan"><h1>Selamat datang 👋</h1><p>Tiga langkah dan tagihan bulan ini siap.</p><a class="tombol" href="/kamar">Tambah kamar pertama</a></div>
+<div class="kisi"><div class="kartu"><span class="ikon">🛏️</span><b>1. Isi kamar</b></div><div class="kartu"><span class="ikon">🧾</span><b>2. Buat tagihan</b></div><div class="kartu"><span class="ikon">💬</span><b>3. Ingatkan penyewa</b></div></div>`, { masuk: true });
 
   return halaman("Tagihan", `<div class="baris"><h1>Tagihan ${namaPeriode(periode)}</h1>
 <div class="aksi"><a class="tombol garis" href="/app?periode=${geser(periode, -1)}">‹ Sebelumnya</a><a class="tombol garis" href="/app?periode=${geser(periode, 1)}">Berikutnya ›</a></div></div>
-<div class="kisi"><div class="kartu">Sudah dibayar<span class="angka lunas">${rp(jumlah((t) => t.lunas_pada))}</span></div>
-<div class="kartu">Belum dibayar<span class="angka belum">${rp(jumlah((t) => !t.lunas_pada))}</span></div>
-<div class="kartu">Telat<span class="angka telat">${results.filter(telat).length} kamar</span></div></div>
+<div class="pahlawan">Sudah terkumpul<span class="besar">${rp(lunas)}</span>dari ${rp(total)}
+<div class="maju"><i style="width:${total ? Math.round((lunas / total) * 100) : 0}%"></i></div>${results.filter((t) => t.lunas_pada).length} dari ${results.length} kamar sudah bayar</div>
+<div class="kisi"><div class="kartu"><span class="ikon">🛏️</span>Kamar<span class="angka">${kamar.n}</span></div>
+<div class="kartu"><span class="ikon">⏳</span>Belum dibayar<span class="angka">${rp(belum + nunggak)}</span></div>
+<div class="kartu"><span class="ikon">⚠️</span>Telat<span class="angka">${results.filter(telat).length} kamar</span></div></div>
+<div class="dua"><div class="kartu"><h2>Status bulan ini</h2>${donat({ lunas, belum, telat: nunggak })}</div>
+<div class="kartu"><h2>6 bulan terakhir</h2>${batang(enam)}</div></div>
 ${kamar.n > results.length && periode <= geser(bulanIni, 1) ? `<form method="post" action="/tagihan/buat"><input type="hidden" name="periode" value="${periode}"><button>Buat tagihan ${namaPeriode(periode)}</button></form>` : ""}
 ${kosong}${daftar}`, { masuk: true });
 }

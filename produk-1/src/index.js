@@ -4,10 +4,17 @@ import { halaman, esc, rp } from "./ui.js";
 import { alih, daftar, masuk, keluar, hapusAkun, penggunaDariSesi } from "./akun.js";
 import { dasbor, buatTagihan, ubahLunas, halamanKamar, simpanKamar, hapusKamar, langgananAktif, GRATIS_KAMAR } from "./kos.js";
 import { PAKET, langganan, webhook } from "./bayar.js";
+import { donat, batang } from "./grafik.js";
 
-const beranda = () => halaman("Beranda", `<h1>Tagihan kos tidak lagi tercecer</h1>
+const CONTOH = [[4, 0], [5, 0], [4, 1], [5, 0], [4, 1], [3, 2]].map(([l, b], i) => ({ periode: `2026-0${i + 4}`, lunas: l * 800000, belum: b * 800000 }));
+
+const beranda = () => halaman("Beranda", `<div class="pahlawan"><h1>Tagihan kos tidak lagi tercecer</h1>
 <p>Catat kamar sekali, buat tagihan tiap bulan dengan satu tombol, lihat siapa yang telat, dan ingatkan lewat WhatsApp.</p>
-<p><a class="tombol" href="/daftar">Coba gratis sampai ${GRATIS_KAMAR} kamar</a></p>
+<a class="tombol" href="/daftar">Coba gratis sampai ${GRATIS_KAMAR} kamar</a></div>
+<div class="kisi"><div class="kartu"><span class="ikon">🧾</span><b>Tagihan sekali klik</b></div><div class="kartu"><span class="ikon">📊</span><b>Grafik pemasukan</b></div><div class="kartu"><span class="ikon">💬</span><b>Pengingat WhatsApp</b></div></div>
+<p class="kecil">Contoh tampilan (angka rekaan):</p>
+<div class="dua"><div class="kartu"><h2>Status bulan ini</h2>${donat({ lunas: 2400000, belum: 800000, telat: 800000 })}</div>
+<div class="kartu"><h2>6 bulan terakhir</h2>${batang(CONTOH).replace(/ href="[^"]*"/g, "")}</div></div>
 <div class="kartu"><h2>Paket Dasar</h2><p>${rp(PAKET.dasar.harga)} per ${PAKET.dasar.hari} hari, kamar tanpa batas.</p></div>
 <p class="catatan">Data yang disimpan: email, data kamar dan tagihan yang Anda isi (termasuk nama dan nomor WhatsApp penyewa bila diisi), dan riwayat pembayaran. Dipakai hanya untuk menjalankan layanan, dapat dilihat pengelola (Kelompok 4), dan bisa Anda hapus kapan saja dari menu Akun.</p>`);
 
