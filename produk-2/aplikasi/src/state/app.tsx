@@ -26,7 +26,7 @@ interface AppState {
   applyFees: (platform: Platform, fee: FeeSetting) => FeeChangeSummary
   saveFeeOnly: (platform: Platform, fee: FeeSetting) => void
   updateProfile: (patch: { name: string; shop: string }) => Promise<void>
-  deleteAccount: () => Promise<void>
+  deleteAccount: (password: string) => Promise<void>
   clearHistory: () => void
 }
 
@@ -227,10 +227,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
         latest.current = { ...latest.current, user: u }
         setUser(u)
       },
-      deleteAccount: async () => {
+      deleteAccount: async (password) => {
         if (!user) return
         window.clearTimeout(timer.current)
-        await db.deleteAccount(user)
+        await db.deleteAccount(user, password)
         signedOut()
       },
       clearHistory: () => commit({ ...data, history: [] }),

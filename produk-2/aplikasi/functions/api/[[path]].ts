@@ -258,13 +258,11 @@ async function route(ctx: Ctx): Promise<Response> {
     const key = `login:${email}`
     await rateLimit(env, key)
     const user = await env.DB.prepare('SELECT * FROM users WHERE email = ?').bind(email).first<UserRow>()
-    if (!user) {
+    // Hash tetap dihitung walau email tidak ada, supaya pesan dan lama respons tidak membocorkan akun.
+    const hashed = await pbkdf2(password, user?.salt ?? 'tanpa-akun')
+    if (!user || !safeEqual(hashed, user.hash)) {
       await recordFailure(env, key)
-      throw new HttpError(404, 'Email belum terdaftar.', 'email')
-    }
-    if (!safeEqual(await pbkdf2(password, user.salt), user.hash)) {
-      await recordFailure(env, key)
-      throw new HttpError(401, 'Kata sandi salah.', 'password')
+      throw new HttpError(401, 'Email atau kata sandi salah.', 'password')
     }
     await env.DB.prepare('DELETE FROM login_attempts WHERE key = ?').bind(key).run()
     return json({ user: publicUser(user), ...(await loadData(env, user.id)) }, 200, { 'set-cookie': await startSession(env, req, user.id) })
@@ -353,6 +351,14 @@ async function route(ctx: Ctx): Promise<Response> {
 
   if (path === 'account' && method === 'DELETE') {
     const user = await requireUser(env, req)
+    const b = await body<Record<string, unknown>>(req)
+    const key = `delete:${user.email}`
+    await rateLimit(env, key)
+    if (!safeEqual(await pbkdf2(typeof b.password === 'string' ? b.password : '', user.salt), user.hash)) {
+      await recordFailure(env, key)
+      // 403, bukan 401: sesinya masih sah, hanya kata sandinya yang salah.
+      throw new HttpError(403, 'Kata sandi salah.', 'password')
+    }
     await env.DB.batch([
       env.DB.prepare('DELETE FROM sessions WHERE user_id = ?').bind(user.id),
       env.DB.prepare('DELETE FROM user_data WHERE user_id = ?').bind(user.id),
