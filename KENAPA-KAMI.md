@@ -29,15 +29,15 @@ Disusun Dzaki dengan bantuan AI. Biaya dikutip dari halaman resmi yang dibuka **
 
 # KENAPA-KAMI v2 (draf 3 Des 2026, Top 5 sementara)
 
-Struktur lengkap: minimal tiga alternatif per produk, termasuk cara manual. **Alternatif ketiga yang belum diteliti ditulis apa adanya.** Sumber pesaing: [riset-pesaing.md](02-penilaian/riset-pesaing.md); sumber responden: [ringkasan-validasi.md](02-penilaian/ringkasan-validasi.md) (3 responden per form A–C).
+Struktur lengkap: minimal tiga alternatif per produk, termasuk cara manual. **Alternatif ketiga ditambahkan 11 Des 2026 dari halaman publiknya; belum dicoba dipakai.** Sumber pesaing: [riset-pesaing.md](02-penilaian/riset-pesaing.md); sumber responden: [ringkasan-validasi.md](02-penilaian/ringkasan-validasi.md) (3 responden per form A–C).
 
 ## Tagihan sewa kos (nomor 51)
 
 | Alternatif | Biaya (sumber, tanggal cek) | Kelebihan | Kelemahan | Celah dari ulasan atau validasi |
 |---|---|---|---|---|
 | Buku dan pengingat chat | Gratis | Dipakai ketiga responden kos | Telat bayar sampai sekitar 1 bulan; 2 dari 3 menyebut menagih paling merepotkan | Form C R7–R9 |
-| Kos Manager | Gratis maksimal 3 kamar; Rp59.000 dan Rp99.000 per bulan (kosmanager.id, 3 Des 2026) | Aplikasi iOS dan Android, ekspor PDF dan Excel | Paket gratis tanpa ekspor dan email tagihan | Ulasan belum dibaca |
-| Alternatif ketiga | belum diteliti | | | |
+| Kos Manager | Gratis maksimal 3 kamar; Rp59.000 dan Rp99.000 per bulan (kosmanager.id, 3 Des 2026) | Aplikasi iOS dan Android, ekspor PDF dan Excel | Paket gratis tanpa ekspor dan email tagihan | 1 ulasan bintang 3 menyoal batas paket gratis ([bukti](02-penilaian/bukti/ulasan-51-kosmanager-2026-12-11.jpg)) |
+| [SuperKos](https://play.google.com/store/apps/details?id=com.skoslandord) | Tidak tercantum di halaman Play (11 Des 2026) | Tagihan, okupansi, laporan, pengawasan staf; 50 rb+ unduhan, rating 4,1 | Harga tidak terlihat sebelum memasang | Ulasan belum dibaca; [bukti](02-penilaian/bukti/alternatif-51-superkos.jpg) |
 
 - **Alasan kami dibuat:** 3 dari 3 pemilik kos mau membayar sampai Rp50.000 per bulan dan belum ada yang memakai aplikasi.
 - **Kapan alternatif lebih baik:** kos 1–3 kamar (gratis), atau pemilik yang butuh aplikasi seluler.
@@ -47,8 +47,8 @@ Struktur lengkap: minimal tiga alternatif per produk, termasuk cara manual. **Al
 | Alternatif | Biaya (sumber, tanggal cek) | Kelebihan | Kelemahan | Celah dari ulasan atau validasi |
 |---|---|---|---|---|
 | Menghitung kira-kira atau di lembar kerja | Gratis | Fleksibel | Biaya platform berlapis (hingga 30 persen menurut Katadata 2026) | Belum divalidasi (form D) |
-| BigSeller | Halaman menyebut gratis; harga belum dibuka (bigseller.com, 3 Des 2026) | Kelola pesanan dan stok banyak marketplace | Kalkulator margin tidak disebut di halaman utama | Ulasan belum dibaca |
-| Alternatif ketiga | belum diteliti | | | |
+| BigSeller | Halaman menyebut gratis; harga belum dibuka (bigseller.com, 3 Des 2026) | Kelola pesanan dan stok banyak marketplace | Kalkulator margin tidak disebut di halaman utama | Ulasan: server lambat, jatah integrasi gratis turun, aplikasi kurang lengkap ([bukti](02-penilaian/bukti/ulasan-28-bigseller-2026-12-11.jpg)) |
+| [Template Excel Olakses](https://olakses.com/cara-hitung-profitabilitas-produk-shopee-rumus-lengkap-kalkulator-gratis-2026/) | Gratis (olakses.com, 11 Des 2026) | Rumus per produk, memuat biaya admin, layanan, proses, dan iklan | Lembar kerja untuk Shopee; tarif harus diperbarui sendiri | [bukti](02-penilaian/bukti/alternatif-28-olakses.jpg) |
 
 - **Alasan kami dibuat:** biaya marketplace menekan margin seller kecil; **belum ada responden**.
 - **Kapan alternatif lebih baik:** seller yang butuh kelola pesanan dan stok sekaligus.
@@ -69,8 +69,8 @@ Struktur lengkap: minimal tiga alternatif per produk, termasuk cara manual. **Al
 | Alternatif | Biaya (sumber, tanggal cek) | Kelebihan | Kelemahan | Celah dari ulasan atau validasi |
 |---|---|---|---|---|
 | Kira-kira di kepala atau buku | Gratis | Tanpa aplikasi | Potongan aplikasi sulit dipastikan (Kompas dan Jatengnews 2026) | Belum divalidasi (form E) |
-| Catat Duit Ojol | Fitur inti gratis, ada iklan (Google Play, 3 Des 2026) | Offline, servis, cicilan, rating 4,8 | Pengguna meminta jenis order tambahan, catatan pengeluaran, menu edit | Ulasan Play 27 Nov |
-| Alternatif ketiga | belum diteliti (ada beberapa aplikasi serupa di hasil pencarian Play) | | | |
+| Catat Duit Ojol | Fitur inti gratis, ada iklan (Google Play, 3 Des 2026) | Offline, servis, cicilan, rating 4,8 | Pengguna meminta jenis order tambahan, catatan pengeluaran, menu edit | Ulasan: minta fitur ubah catatan ([bukti](02-penilaian/bukti/ulasan-41-catatduit-2026-12-11.jpg)) |
+| [Ojol Finance](https://play.google.com/store/apps/details?id=com.rafdeveloper.ojolfinance) | Ada iklan; harga tidak tercantum (Google Play, 11 Des 2026) | Pemasukan, pengeluaran, statistik; data di perangkat; rating 4,9 | Baru 100+ unduhan dan 7 ulasan | Ulasan belum dibaca; [bukti](02-penilaian/bukti/alternatif-41-ojolfinance.jpg) |
 
 - **Alasan kami dibuat:** banyak berita Semarang 2026 tentang potongan dan pendapatan; **belum ada responden**.
 - **Kapan alternatif lebih baik:** pengemudi yang cukup dengan catatan gratis dan offline.
@@ -80,8 +80,10 @@ Struktur lengkap: minimal tiga alternatif per produk, termasuk cara manual. **Al
 | Alternatif | Biaya (sumber, tanggal cek) | Kelebihan | Kelemahan | Celah dari ulasan atau validasi |
 |---|---|---|---|---|
 | Buku atau grup WhatsApp | Gratis | Sudah biasa | Nota tercecer; LPJ sering direvisi (opini Mojok 2019, bukan data baru) | Belum divalidasi (form F) |
-| Google Spreadsheet | Gratis dengan akun Google (workspace.google.com, 3 Des 2026) | Kolaboratif | Template LPJ dan nota tidak disebut | Ulasan belum dibaca |
-| Alternatif ketiga | belum diteliti | | | |
+| Google Spreadsheet | Gratis dengan akun Google (workspace.google.com, 3 Des 2026) | Kolaboratif | Template LPJ dan nota tidak disebut | Ulasan: file gagal atau lambat dibuka di HP ([bukti](02-penilaian/bukti/ulasan-31-sheets-2026-12-11.jpg)) |
+| [SMate Kas](https://play.google.com/store/apps/details?id=com.smate.app) | Ada paket Pro berlangganan (QRIS); nominal tidak tercantum (Google Play, 11 Des 2026) | Kas kelas dan panitia, pengingat WhatsApp, ekspor PDF dan Excel; 10 rb+ unduhan | Sudah mencakup sebagian besar ide kami; hanya 1 bendahara utama per lembaga | Ulasan belum dibaca; [bukti](02-penilaian/bukti/alternatif-31-smatekas.jpg) |
 
 - **Alasan kami dibuat:** masalah dari dua opini 2019; **belum ada responden**.
 - **Kapan alternatif lebih baik:** panitia yang sudah nyaman dengan lembar kerja.
+
+**Perlu dibahas:** SMate Kas sudah menawarkan hal yang mirip dengan kandidat 31, jadi kandidat 31 perlu dinilai ulang atau dibedakan.
