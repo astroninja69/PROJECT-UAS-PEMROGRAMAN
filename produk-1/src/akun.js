@@ -115,6 +115,6 @@ export async function hapusAkun(req, env, url, u) {
     return alih("/akun?galat=sandi");
   }
   const hapus = (t, k = "user_id") => env.DB.prepare(`DELETE FROM ${t} WHERE ${k} = ?`).bind(u.id);
-  await env.DB.batch([hapus("tagihan"), hapus("kamar"), hapus("pembayaran"), hapus("langganan"), hapus("sesi"), hapus("pengguna", "id")]);
+  await env.DB.batch([hapus("tagihan"), hapus("kamar"), hapus("kos"), hapus("pembayaran"), hapus("langganan"), hapus("sesi"), hapus("pengguna", "id")]);
   return alih("/", { "set-cookie": `sesi=; ${atribut(url, 0)}` });
 }

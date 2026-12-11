@@ -28,13 +28,15 @@ table{width:100%;border-collapse:collapse;margin-top:6px}td,th{text-align:left;p
 .avatar{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-weight:800;color:#fff;flex:none}
 .kartu.lunas-k{border-left:5px solid #2a78d6}.kartu.belum-k{border-left:5px solid #eda100}.kartu.telat-k{border-left:5px solid var(--merah)}
 .lencana{font-size:12px;font-weight:700;padding:2px 9px;border-radius:99px}.lunas{background:#e4effc;color:#14498a}.belum{background:#fdf0cf;color:#6e4a00}.telat{background:#fbe2e1;color:#8f1f1c}
+.pilih{display:flex;gap:8px;overflow-x:auto;padding:4px 0}.pilih a{white-space:nowrap;padding:6px 14px;border-radius:99px;border:1px solid var(--garis);background:#fff;text-decoration:none;font-size:14px}.pilih a.aktif{background:var(--utama);border-color:var(--utama);color:#fff;font-weight:700}
+a.pintu{text-decoration:none;color:var(--teks)}
 .kecil{font-size:13px;color:var(--redup)}.catatan{background:#fff4d6;padding:8px 12px;border-radius:10px;font-size:14px}.galat{color:var(--merah)}
 @media(max-width:560px){.dua{grid-template-columns:1fr}.kisi .kartu{padding:10px;font-size:13px}.kisi .angka{font-size:15px}.batang{gap:4px}}`;
 
 export function halaman(judul, isi, { status = 200, masuk = false } = {}) {
   const tautan = (ke, nama) => `<a href="${ke}"${judul === nama ? ' class="aktif"' : ""}>${nama}</a>`;
   const menu = masuk
-    ? tautan("/app", "Tagihan") + tautan("/kamar", "Kamar") + tautan("/akun", "Akun")
+    ? tautan("/app", "Tagihan") + tautan("/kos", "Kos") + tautan("/akun", "Akun")
     : `<a href="/masuk">Masuk</a><a href="/daftar">Daftar</a>`;
   const html = `<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(judul)} · KosTagih</title><style>${CSS}</style></head>

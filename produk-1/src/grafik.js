@@ -28,13 +28,13 @@ export function donat({ lunas, belum, telat }) {
 }
 
 // data: [{ periode: "2026-12", lunas, belum }]
-export function batang(data) {
+export function batang(data, saring = "") {
   const maks = Math.max(1, ...data.map((d) => d.lunas + d.belum));
   const kolom = data.map((d) => {
     const total = d.lunas + d.belum;
     const nama = `${BULAN3[Number(d.periode.slice(5)) - 1]} ${d.periode.slice(0, 4)}`;
     const seg = (k, v, label) => v ? `<i style="height:${(v / maks) * 100}%;background:${WARNA[k]}" title="${esc(nama)} · ${label} ${rp(v)}"></i>` : "";
-    return `<a class="kol" href="/app?periode=${d.periode}"><span class="nilai">${total ? ringkas(total) : "–"}</span>
+    return `<a class="kol" href="/app?periode=${d.periode}${saring}"><span class="nilai">${total ? ringkas(total) : "–"}</span>
 <span class="tumpuk">${seg("belum", d.belum, "belum dibayar")}${seg("lunas", d.lunas, "lunas")}</span><span class="bln">${nama.slice(0, 3)}</span></a>`;
   }).join("");
   const tabel = data.map((d) => `<tr><td>${d.periode}</td><td>${rp(d.lunas)}</td><td>${rp(d.belum)}</td></tr>`).join("");

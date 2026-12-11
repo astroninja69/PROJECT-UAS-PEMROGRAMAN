@@ -2,14 +2,14 @@
 // Dibuat dengan bantuan AI.
 import { halaman, esc, rp } from "./ui.js";
 import { alih, daftar, masuk, keluar, hapusAkun, penggunaDariSesi } from "./akun.js";
-import { dasbor, buatTagihan, ubahLunas, halamanKamar, simpanKamar, hapusKamar, langgananAktif, GRATIS_KAMAR } from "./kos.js";
+import { dasbor, buatTagihan, ubahLunas, halamanKos, halamanKamar, simpanKos, hapusKos, simpanKamar, hapusKamar, langgananAktif, GRATIS_KAMAR } from "./kos.js";
 import { PAKET, langganan, webhook } from "./bayar.js";
 import { donat, batang } from "./grafik.js";
 
 const CONTOH = [[4, 0], [5, 0], [4, 1], [5, 0], [4, 1], [3, 2]].map(([l, b], i) => ({ periode: `2026-0${i + 4}`, lunas: l * 800000, belum: b * 800000 }));
 
 const beranda = () => halaman("Beranda", `<div class="pahlawan"><h1>Tagihan kos tidak lagi tercecer</h1>
-<p>Catat kamar sekali, buat tagihan tiap bulan dengan satu tombol, lihat siapa yang telat, dan ingatkan lewat WhatsApp.</p>
+<p>Catat semua kos dan kamar sekali, buat tagihan tiap bulan dengan satu tombol, lihat siapa yang telat, dan ingatkan lewat WhatsApp.</p>
 <a class="tombol" href="/daftar">Coba gratis sampai ${GRATIS_KAMAR} kamar</a></div>
 <div class="kisi"><div class="kartu"><span class="ikon">🧾</span><b>Tagihan sekali klik</b></div><div class="kartu"><span class="ikon">📊</span><b>Grafik pemasukan</b></div><div class="kartu"><span class="ikon">💬</span><b>Pengingat WhatsApp</b></div></div>
 <p class="kecil">Contoh tampilan (angka rekaan):</p>
@@ -28,18 +28,23 @@ async function akun(req, env, url, u) {
 <form method="post" action="/langganan/dasar"><button>Bayar ${rp(PAKET.dasar.harga)} untuk ${PAKET.dasar.hari} hari (QRIS)</button></form>
 <ul class="kecil">${results.map((b) => `<li>${esc(b.order_id)}: ${rp(b.jumlah)}, ${esc(b.status)}</li>`).join("") || "<li>Belum ada pembayaran</li>"}</ul></div>
 <div class="kartu"><form method="post" action="/keluar"><button class="garis">Keluar</button></form></div>
-<div class="kartu"><h2>Hapus akun</h2><p class="kecil">Semua kamar, tagihan, dan riwayat dihapus permanen.</p>${galat ? `<p class="galat">${galat}</p>` : ""}
+<div class="kartu"><h2>Hapus akun</h2><p class="kecil">Semua kos, kamar, tagihan, dan riwayat dihapus permanen.</p>${galat ? `<p class="galat">${galat}</p>` : ""}
 <form method="post" action="/akun/hapus"><label>Kata sandi<input name="sandi" type="password" required autocomplete="current-password"></label><button class="bahaya">Hapus akun</button></form></div>`, { masuk: true });
 }
 
 // Halaman yang butuh login: [metode, pola, penangan]
 const RUTE = [
   ["GET", /^\/app$/, dasbor],
-  ["GET", /^\/kamar$/, halamanKamar],
+  ["GET", /^\/kos$/, halamanKos],
+  ["GET", /^\/kos\/(\d+)$/, (req, env, url, u, id) => halamanKamar(req, env, url, u, Number(id))],
+  ["GET", /^\/kamar$/, () => alih("/kos")],
   ["GET", /^\/akun$/, akun],
   ["POST", /^\/akun\/hapus$/, hapusAkun],
-  ["POST", /^\/kamar$/, (...a) => simpanKamar(...a)],
-  ["POST", /^\/kamar\/(\d+)$/, (req, env, url, u, id) => simpanKamar(req, env, url, u, Number(id))],
+  ["POST", /^\/kos$/, simpanKos],
+  ["POST", /^\/kos\/(\d+)$/, (req, env, url, u, id) => simpanKos(req, env, url, u, Number(id))],
+  ["POST", /^\/kos\/(\d+)\/hapus$/, (req, env, url, u, id) => hapusKos(req, env, url, u, Number(id))],
+  ["POST", /^\/kos\/(\d+)\/kamar$/, (req, env, url, u, id) => simpanKamar(req, env, url, u, { kosId: Number(id) })],
+  ["POST", /^\/kamar\/(\d+)$/, (req, env, url, u, id) => simpanKamar(req, env, url, u, { id: Number(id) })],
   ["POST", /^\/kamar\/(\d+)\/hapus$/, (req, env, url, u, id) => hapusKamar(req, env, url, u, Number(id))],
   ["POST", /^\/tagihan\/buat$/, buatTagihan],
   ["POST", /^\/tagihan\/(\d+)\/lunas$/, (req, env, url, u, id) => ubahLunas(req, env, url, u, Number(id), true)],

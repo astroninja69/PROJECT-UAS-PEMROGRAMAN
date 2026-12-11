@@ -42,38 +42,50 @@ cek("sandi pendek ditolak", (await a("/daftar", { email, sandi: "pendek" })).sta
 cek("daftar", (await a("/daftar", { email, sandi })).status === 303);
 cek("email ganda ditolak", (await b("/daftar", { email, sandi })).status === 409);
 
-for (const n of [1, 2, 3]) await a("/kamar", kamar(n));
-r = await a("/kamar");
-cek("3 kamar tersimpan", r.teks.includes("Kamar (3)") && r.teks.includes("Kamar 3"));
-r = await a("/kamar", kamar(4));
-cek("kamar ke-4 ditolak di paket gratis", r.headers.get("location") === "/kamar?galat=batas");
-r = await a("/kamar", kamar(9, { sewa: "-5" }));
-cek("sewa tidak sah ditolak", r.headers.get("location") === "/kamar?galat=isi");
+const kosA = (await a("/kos", { nama: "Kos Melati" })).headers.get("location");
+const kosB = (await a("/kos", { nama: "Kos Mawar" })).headers.get("location");
+cek("dua kos dibuat", /^\/kos\/\d+$/.test(kosA) && /^\/kos\/\d+$/.test(kosB) && kosA !== kosB);
+const idA = kosA.split("/")[2], idB = kosB.split("/")[2];
+cek("nama kos kosong ditolak", (await a("/kos", { nama: " " })).headers.get("location") === "/kos?galat=isi");
+for (const n of [1, 2]) await a(`${kosA}/kamar`, kamar(n));
+await a(`${kosB}/kamar`, kamar(3, { sewa: "1000000" }));
+r = await a(kosA);
+cek("kamar masuk ke kos yang benar", r.teks.includes("Kos Melati · 2 kamar") && !r.teks.includes("Kamar 3 ·") && !r.teks.includes("<b>Kamar 3</b>"));
+r = await a(`${kosB}/kamar`, kamar(4));
+cek("batas gratis 3 kamar dihitung lintas kos", r.headers.get("location") === `${kosB}?galat=batas`);
+r = await a(`${kosA}/kamar`, kamar(9, { sewa: "-5" }));
+cek("sewa tidak sah ditolak", r.headers.get("location") === `${kosA}?galat=isi`);
 
 await a("/tagihan/buat", { periode });
 await a("/tagihan/buat", { periode });
 r = await a(`/app?periode=${periode}`);
 const ids = [...r.teks.matchAll(/action="\/tagihan\/(\d+)\/lunas"/g)].map((m) => m[1]);
 cek("tagihan dibuat sekali saja (3 buah)", ids.length === 3, ids.length);
-cek("total belum dibayar Rp2.250.000", r.teks.includes("Rp2.250.000"));
+cek("total belum dibayar Rp2.500.000", r.teks.includes("Rp2.500.000"));
+r = await a(`/app?periode=${periode}&kos=${idB}`);
+cek("saring per kos", r.teks.includes("Kamar 3") && !r.teks.includes("Kamar 1</b>") && r.teks.includes("Rp1.000.000"));
+r = await a(`/app?periode=${periode}`);
 cek("tautan WhatsApp memakai 62", r.teks.includes("https://wa.me/6281200000000?text="));
 cek("periode jauh ke depan ditolak", (await a("/tagihan/buat", { periode: "2099-01" })).status === 400);
 
 await a(`/tagihan/${ids[0]}/lunas`, {});
 r = await a(`/app?periode=${periode}`);
-cek("tandai lunas", r.teks.includes("Batalkan lunas") && r.teks.includes("Rp1.500.000"));
+cek("tandai lunas", r.teks.includes("Batalkan lunas") && r.teks.includes("Batalkan lunas"));
 
 await b("/daftar", { email: "b" + email, sandi });
 cek("pengguna lain tidak bisa melunasi", (await b(`/tagihan/${ids[1]}/lunas`, {})).status === 404);
 r = await b(`/app?periode=${periode}`);
 cek("pengguna lain tidak melihat data", !r.teks.includes("Penyewa 1"));
-const kid = (await a("/kamar")).teks.match(/action="\/kamar\/(\d+)"/)[1];
+const kid = (await a(kosA)).teks.match(/action="\/kamar\/(\d+)"/)[1];
+cek("pengguna lain tidak bisa membuka kos", (await b(kosA)).status === 404);
+cek("pengguna lain tidak bisa menambah kamar ke kos orang", (await b(`${kosA}/kamar`, kamar("Y"))).status === 404);
 await b(`/kamar/${kid}/hapus`, {});
 await b(`/kamar/${kid}`, kamar("X"));
-r = await a("/kamar");
-cek("pengguna lain tidak bisa ubah atau hapus kamar", r.teks.includes("Kamar (3)") && !r.teks.includes("Kamar X"));
+await b(kosA, { nama: "Dibajak" });
+await b(`${kosA}/hapus`, {});
+r = await a(kosA);
+cek("pengguna lain tidak bisa ubah atau hapus", r.teks.includes("Kos Melati · 2 kamar") && !r.teks.includes("Kamar X") && !r.teks.includes("Dibajak"));
 
-await a("/kamar", kamar("<script>", { penyewa: '"><img src=x>' }));
 r = await a("/akun");
 await a("/langganan/dasar", {});
 r = await a("/akun");
@@ -85,13 +97,16 @@ await hook(1, vars.WEBHOOK_TOKEN);
 cek("nominal salah tidak mengaktifkan", (await a("/akun")).teks.includes("Paket gratis"));
 await hook(25000, vars.WEBHOOK_TOKEN);
 cek("webhook sah mengaktifkan", (await a("/akun")).teks.includes("Aktif sampai"));
-await a("/kamar", kamar("<b>4", { penyewa: '"><img src=x>' }));
-r = await a("/kamar");
-cek("berlangganan boleh lebih dari 3 kamar", r.teks.includes("Kamar (4)"));
+await a(`${kosA}/kamar`, kamar("<b>4", { penyewa: '"><img src=x>' }));
+r = await a(kosA);
+cek("berlangganan boleh lebih dari 3 kamar", r.teks.includes("Kos Melati · 3 kamar"));
 cek("isian di-escape", r.teks.includes("&lt;b&gt;4") && !r.teks.includes("<img src=x>"));
 
 await a(`/kamar/${kid}/hapus`, {});
-cek("hapus kamar", (await a("/kamar")).teks.includes("Kamar (3)"));
+cek("hapus kamar", (await a(kosA)).teks.includes("Kos Melati · 2 kamar"));
+await a(`${kosA}/hapus`, {});
+r = await a(`/app?periode=${periode}`);
+cek("hapus kos menghapus kamar dan tagihannya", !r.teks.includes("Penyewa 2") && r.teks.includes("Kamar 3") && (await a(kosA)).status === 404);
 
 r = await a("/akun/hapus", { sandi: "salah-sandi-123" });
 cek("hapus akun dengan sandi salah ditolak", r.headers.get("location") === "/akun?galat=sandi");

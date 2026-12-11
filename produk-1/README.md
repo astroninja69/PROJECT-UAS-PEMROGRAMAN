@@ -2,7 +2,7 @@
 
 **Status: versi pertama dibuat 11 Des 2026 (dengan bantuan AI), belum tayang.** Masalah nomor 51 (tagihan sewa kos). Nama sementara, belum dicek di PDKI.
 
-Fungsi inti (satu kalimat): pemilik kos membuat tagihan sewa semua kamar tiap bulan, melihat siapa yang telat, dan mengingatkan lewat WhatsApp.
+Fungsi inti (satu kalimat): pemilik satu atau beberapa kos membuat tagihan sewa semua kamar tiap bulan, melihat siapa yang telat, dan mengingatkan lewat WhatsApp.
 Penanggung jawab: Dzaki Rizky Widiyarko (draf Top 5)
 Bentuk: aplikasi web SaaS (Cloudflare Workers dan D1)
 
@@ -11,11 +11,11 @@ Coba sekarang: belum ada tautan tayang
 ## Cara pakai
 
 1. Daftar dengan email dan kata sandi.
-2. Di menu **Kamar**, isi nama kamar, sewa per bulan, dan tanggal jatuh tempo. Nama dan nomor WhatsApp penyewa boleh dikosongkan.
-3. Di menu **Tagihan**, tekan **Buat tagihan** untuk bulan berjalan.
+2. Di menu **Kos**, tambah kos (bisa lebih dari satu), lalu di dalamnya isi nama kamar, sewa per bulan, dan tanggal jatuh tempo. Nama dan nomor WhatsApp penyewa boleh dikosongkan.
+3. Di menu **Tagihan**, tekan **Buat tagihan** untuk bulan berjalan. Pilih nama kos di atas halaman untuk melihat satu kos saja.
 4. Tekan **Ingatkan lewat WhatsApp** untuk yang belum bayar, lalu **Tandai lunas** setelah uang diterima.
 
-Gratis sampai 3 kamar. Paket Dasar Rp25.000 per 30 hari untuk kamar tanpa batas (harga uji, belum divalidasi).
+Gratis sampai 3 kamar (dihitung dari semua kos). Paket Dasar Rp25.000 per 30 hari untuk kamar tanpa batas (harga uji, belum divalidasi).
 
 ## Menjalankan di laptop
 
@@ -27,7 +27,7 @@ npm run migrasi:lokal
 npm run dev
 ```
 
-Di terminal lain: `npm run uji` (mode simulasi, tidak memanggil SumoPod). 29 pemeriksaan lolos pada 11 Des 2026.
+Di terminal lain: `npm run uji` (mode simulasi, tidak memanggil SumoPod). 35 pemeriksaan lolos pada 11 Des 2026.
 
 ## Sebelum tayang
 
