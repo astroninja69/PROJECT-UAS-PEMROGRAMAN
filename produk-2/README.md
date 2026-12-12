@@ -1,9 +1,9 @@
 # Produk 2: Sisa Untung
 
-**Status: versi SaaS tayang 8 Des 2026 (dibangun dengan bantuan AI), belum divalidasi ke penjual.** Masalah nomor 28 (biaya marketplace berlapis membuat margin tipis). Nama belum dipakai di PDKI menurut pencarian kata kunci 7 Des 2026, lihat [cek-pdki.md](../03-pemasaran/cek-pdki.md).
+**Status: versi SaaS tayang 8 Des 2026 (dibangun dengan bantuan AI), belum divalidasi ke penjual. Perbaikan 11 Des 2026 sudah ada di kode, tetapi situs tayang belum diperbarui.** Masalah nomor 28 (biaya marketplace berlapis membuat margin tipis). Nama belum dipakai di PDKI menurut pencarian kata kunci 7 Des 2026, lihat [cek-pdki.md](../03-pemasaran/cek-pdki.md).
 
 Fungsi inti (satu kalimat): menghitung untung bersih per produk setelah potongan marketplace, lalu menyimpan daftar produk di akun supaya produk yang rugi dan harga jual minimumnya langsung terlihat.
-Penanggung jawab: Doni Sulistiyawan (usulan 7 Des 2026, menunggu persetujuan kelompok)
+Penanggung jawab: Doni Sulistiyawan (disetujui kelompok, disampaikan Doni 8 Des 2026)
 Bentuk: aplikasi web SaaS dengan akun pengguna (HP dan laptop)
 
 Coba sekarang: https://sisa-untung.pages.dev (ada tombol **Coba akun demo** berisi 8 produk contoh, tanpa daftar)
@@ -15,7 +15,7 @@ Coba sekarang: https://sisa-untung.pages.dev (ada tombol **Coba akun demo** beri
 | [`aplikasi/`](aplikasi/) | Versi SaaS yang tayang: landing page, akun, dashboard, database. Kode lengkapnya ada di sini. |
 | [`index.html`](index.html) | Versi pertama (7 Des 2026): kalkulator satu berkas, data hanya di peramban. Disimpan sebagai riwayat. |
 | [`uji.mjs`](uji.mjs) | 5 uji rumus untuk versi pertama. |
-| [`landing/`](landing/) | Landing page versi pertama. |
+| [`landing/`](landing/) | Landing page versi pertama; tombol coba mengarah ke situs tayang. Tombol pra-pesan masih nonaktif karena formnya belum ada. |
 
 ## Yang bisa dilakukan pengguna
 
@@ -93,8 +93,11 @@ Kunci email disimpan sebagai rahasia Cloudflare, **bukan** di berkas: `npx wrang
 - 11 uji alur lupa kata sandi lolos di lokal. Di situs tayang belum aktif karena kunci Resend belum dipasang.
 - Dicek di peramban pada lebar 375, 800, 1100, dan 1440 px.
 
+**Pemeriksaan 11 Des 2026 (Dzaki, dengan bantuan AI):** `npm ci`, 10 uji rumus, build, dan 18 uji logika server (SQLite di Node) lolos. Uji lewat server lokal Cloudflare gagal di database lokal. Form hapus akun yang baru (wajib kata sandi) belum dicoba di peramban.
+
 ## Belum ada
 
+- **Tayang ulang perbaikan 11 Des 2026** (hapus akun wajib kata sandi, pesan gagal masuk disamakan, `package-lock.json` disinkronkan). Butuh akses akun Cloudflare pemilik: `npm run build` lalu `npx wrangler pages deploy dist --project-name sisa-untung`.
 - **Email lupa kata sandi di situs tayang.** Kunci Resend belum dipasang. Tanpa domain sendiri, Resend hanya bisa mengirim ke email pemilik akun Resend.
 - **Pembayaran langganan dan form pra-pesan.**
 - **Hubungan langsung ke akun marketplace (API Shopee, Tokopedia, dan lainnya).**
