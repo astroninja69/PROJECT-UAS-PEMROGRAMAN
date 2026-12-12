@@ -1,0 +1,17 @@
+{
+  "name": "ojolbersih",
+  "main": "src/index.js",
+  "compatibility_date": "2026-11-01",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "ojolbersih",
+      // Untuk uji lokal nilai ini dibiarkan. Sebelum deploy: wrangler d1 create ojolbersih, lalu ganti dengan id yang diberikan.
+      "database_id": "00000000-0000-0000-0000-000000000000"
+    }
+  ],
+  "vars": {
+    "MODE": "sandbox",
+    "SUMOPOD_BASE": "https://api-pay-sandbox.sumopod.com"
+  }
+}
