@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Halaman produk</title>
 <style>
-  :root { --warna: #1f4e78; }
+  :root { --warna: #142b4d; }
   * { box-sizing: border-box; }
   body { margin: 0; font-family: system-ui, sans-serif; color: #1a1a1a; background: #f7f5ef; line-height: 1.6; }
   main { max-width: 640px; margin: 0 auto; padding: 32px 16px; }
@@ -28,7 +28,7 @@
   <p class="harga" id="harga"></p>
   <p>Pra-pesan sekarang. Bila produk tidak dilanjutkan, uang dikembalikan penuh.</p>
   <a class="tombol" id="prapesan">Pra-pesan</a>
-  <a class="tombol kedua" id="coba">Coba versi pertama</a>
+  <a class="tombol kedua" id="coba">Coba Sisa Untung (gratis, ada akun demo)</a>
   <section class="data">
     <strong>Data Anda</strong>
     <p>Data yang diambil: <span id="dataApa"></span>. Untuk: menghubungi Anda soal produk ini. Dilihat oleh: anggota Kelompok 4 dan dosen. Dihapus: paling lambat akhir semester.</p>
@@ -41,10 +41,10 @@
     masalah: "Biaya marketplace berlapis (admin, program gratis ongkir, biaya per pesanan, iklan, voucher) membuat banyak penjual baru tahu untungnya tipis, atau malah rugi, setelah dana cair.",
     fungsi: "Hitung untung bersih per produk setelah semua potongan marketplace, simpan daftar produk Anda, dan lihat langsung mana yang rugi beserta harga jual minimumnya.",
     harga: "Usulan Rp25.000 per bulan (masih diuji ke penjual)",
-    gambar: "",        // nama berkas gambar di folder yang sama
+    gambar: "../aplikasi/public/brand/logo-light.webp",   // logo Sisa Untung dari folder aplikasi
     dataApa: "email dan jenis usaha",   // samakan dengan isian form
     linkPrapesan: "",  // tautan form pra-pesan (data tersimpan di luar repo)
-    linkProduk: ""     // tautan versi pertama
+    linkProduk: "https://sisa-untung.pages.dev"     // aplikasi yang sudah tayang
   };
 
   const el = id => document.getElementById(id);
