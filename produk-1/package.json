@@ -1,0 +1,14 @@
+{
+  "name": "kostagih",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "migrasi:lokal": "wrangler d1 migrations apply kostagih --local",
+    "uji": "node uji-asap.mjs",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4"
+  }
+}
