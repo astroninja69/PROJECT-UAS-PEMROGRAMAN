@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "wrangler dev",
     "migrasi:lokal": "wrangler d1 migrations apply kostagih --local",
-    "uji": "node uji-asap.mjs",
+    "uji": "node uji.mjs",
     "deploy": "wrangler deploy"
   },
   "devDependencies": {
