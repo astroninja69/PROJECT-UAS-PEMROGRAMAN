@@ -1,0 +1,5 @@
+# Salin menjadi .dev.vars (berkas itu sudah di .gitignore) lalu isi. Jangan commit nilai asli.
+# MODE: simulasi (hanya localhost, tanpa SumoPod), sandbox, atau live
+MODE=simulasi
+SUMOPOD_API_KEY=
+WEBHOOK_TOKEN=ganti-dengan-token-acak-panjang

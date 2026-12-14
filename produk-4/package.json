@@ -1,0 +1,14 @@
+{
+  "name": "ojolbersih",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "migrasi:lokal": "wrangler d1 migrations apply ojolbersih --local",
+    "uji": "node uji.mjs",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4"
+  }
+}
