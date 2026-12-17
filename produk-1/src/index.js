@@ -3,7 +3,7 @@
 import { halaman, esc, rp } from "./ui.js";
 import { alih, daftar, masuk, keluar, hapusAkun, penggunaDariSesi } from "./akun.js";
 import { dasbor, buatTagihan, ubahLunas, halamanKos, halamanKamar, simpanKos, hapusKos, simpanKamar, hapusKamar, langgananAktif, GRATIS_KAMAR } from "./kos.js";
-import { PAKET, langganan, webhook } from "./bayar.js";
+import { PAKET, langganan, webhook, kartuLangganan, halamanBayar, perbarui, cekBayar, konfirmasiBatal, batalkan, admin } from "./bayar.js";
 import { donat, batang } from "./grafik.js";
 
 const CONTOH = [[4, 0], [5, 0], [4, 1], [5, 0], [4, 1], [3, 2]].map(([l, b], i) => ({ periode: `2026-0${i + 4}`, lunas: l * 800000, belum: b * 800000 }));
@@ -20,13 +20,11 @@ const beranda = () => halaman("Beranda", `<div class="pahlawan"><h1>Tagihan kos 
 
 async function akun(req, env, url, u) {
   const sampai = await langgananAktif(env, u.id);
-  const { results } = await env.DB.prepare("SELECT order_id, jumlah, status FROM pembayaran WHERE user_id = ? ORDER BY dibuat DESC LIMIT 5").bind(u.id).all();
-  const mode = env.MODE === "simulasi" ? `<p class="catatan">Mode SIMULASI (hanya lokal): tidak ada uang sungguhan.</p>` : env.MODE === "live" ? "" : `<p class="catatan">Mode Sandbox: pembayaran uji.</p>`;
+  const { results } = await env.DB.prepare("SELECT order_id, jumlah, status, kadaluarsa FROM pembayaran WHERE user_id = ? ORDER BY dibuat DESC LIMIT 5").bind(u.id).all();
+  const mode = env.MODE === "simulasi" ? `<p class="catatan">Mode SIMULASI (hanya lokal): tidak ada uang sungguhan.</p>` : env.MODE === "sandbox" ? `<p class="catatan">Mode Sandbox: pembayaran uji.</p>` : "";
   const galat = { sandi: "Kata sandi salah.", kunci: "Terlalu banyak percobaan. Coba lagi dalam 15 menit." }[url.searchParams.get("galat")];
   return halaman("Akun", `<h1>Akun</h1>${mode}<p>Masuk sebagai ${esc(u.email)}</p>
-<div class="kartu"><h2>Langganan</h2><p>${sampai ? `Aktif sampai ${new Date(sampai * 1000).toLocaleDateString("id-ID", { timeZone: "Asia/Jakarta" })}` : `Paket gratis (maksimal ${GRATIS_KAMAR} kamar)`}</p>
-<form method="post" action="/langganan/dasar"><button>Bayar ${rp(PAKET.dasar.harga)} untuk ${PAKET.dasar.hari} hari (QRIS)</button></form>
-<ul class="kecil">${results.map((b) => `<li>${esc(b.order_id)}: ${rp(b.jumlah)}, ${esc(b.status)}</li>`).join("") || "<li>Belum ada pembayaran</li>"}</ul></div>
+${kartuLangganan({ sampai, riwayat: results, kunci: "dasar", gratis: `Paket gratis (maksimal ${GRATIS_KAMAR} kamar).`, info: url.searchParams.get("batal") ? "Langganan dibatalkan. Fitur berbayar sudah nonaktif." : "" })}
 <div class="kartu"><form method="post" action="/keluar"><button class="garis">Keluar</button></form></div>
 <div class="kartu"><h2>Hapus akun</h2><p class="kecil">Semua kos, kamar, tagihan, dan riwayat dihapus permanen.</p>${galat ? `<p class="galat">${galat}</p>` : ""}
 <form method="post" action="/akun/hapus"><label>Kata sandi<input name="sandi" type="password" required autocomplete="current-password"></label><button class="bahaya">Hapus akun</button></form></div>`, { masuk: true });
@@ -49,6 +47,11 @@ const RUTE = [
   ["POST", /^\/tagihan\/buat$/, buatTagihan],
   ["POST", /^\/tagihan\/(\d+)\/lunas$/, (req, env, url, u, id) => ubahLunas(req, env, url, u, Number(id), true)],
   ["POST", /^\/tagihan\/(\d+)\/batal$/, (req, env, url, u, id) => ubahLunas(req, env, url, u, Number(id), false)],
+  ["GET", /^\/bayar\/(ord_[a-f0-9]{20})$/, halamanBayar],
+  ["POST", /^\/bayar\/(ord_[a-f0-9]{20})\/perbarui$/, perbarui],
+  ["POST", /^\/bayar\/(ord_[a-f0-9]{20})\/cek$/, cekBayar],
+  ["GET", /^\/langganan\/batal$/, konfirmasiBatal],
+  ["POST", /^\/langganan\/batal$/, batalkan],
   ["POST", /^\/langganan\/([a-z]+)$/, langganan],
 ];
 
@@ -61,6 +64,7 @@ export default {
       // Tolak POST dari situs lain.
       const asal = req.headers.get("origin");
       if (req.method === "POST" && asal && asal !== url.origin) return new Response("asal tidak sah", { status: 403 });
+      if (p.startsWith("/admin/")) return await admin(req, env, url);
       if (p === "/") return beranda();
       if (p === "/sehat") return Response.json({ ok: true });
       if (p === "/daftar") return await daftar(req, env, url);
