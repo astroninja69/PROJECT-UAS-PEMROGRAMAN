@@ -36,14 +36,15 @@ select{display:block;width:100%;font:inherit;padding:10px;margin-top:4px;border:
 .kecil{font-size:13px;color:var(--redup)}.catatan{background:#fff4d6;padding:8px 12px;border-radius:10px;font-size:14px}.galat{color:var(--merah)}
 @media(max-width:560px){.dua{grid-template-columns:1fr}.kisi .kartu{padding:10px;font-size:13px}.kisi .angka{font-size:15px}.batang{gap:4px}}`;
 
-export function halaman(judul, isi, { status = 200, masuk = false } = {}) {
+export function halaman(judul, isi, { status = 200, masuk = false, skrip = "" } = {}) {
+  const nonce = skrip ? [...crypto.getRandomValues(new Uint8Array(16))].map((b) => b.toString(16).padStart(2, "0")).join("") : "";
   const tautan = (ke, nama) => `<a href="${ke}"${judul === nama ? ' class="aktif"' : ""}>${nama}</a>`;
   const menu = masuk
     ? tautan("/app", "Ringkasan") + tautan("/catat", "Catat") + tautan("/riwayat", "Riwayat") + tautan("/akun", "Akun")
     : `<a href="/masuk">Masuk</a><a href="/daftar">Daftar</a>`;
   const html = `<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(judul)} · OjolBersih</title><style>${CSS}</style></head>
-<body><header><div><b>🛵 OjolBersih</b>${menu}</div></header><main>${isi}</main></body></html>`;
+<body><header><div><b>🛵 OjolBersih</b>${menu}</div></header><main>${isi}</main>${skrip ? `<script nonce="${nonce}">${skrip}</script>` : ""}</body></html>`;
   return new Response(html, {
     status,
     headers: {
@@ -51,7 +52,7 @@ export function halaman(judul, isi, { status = 200, masuk = false } = {}) {
       "x-content-type-options": "nosniff",
       "referrer-policy": "same-origin",
       "cache-control": "no-store",
-      "content-security-policy": "default-src 'none'; style-src 'unsafe-inline'; form-action 'self' https:; base-uri 'none'; frame-ancestors 'none'",
+      "content-security-policy": `default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; ${skrip ? `script-src 'nonce-${nonce}'; ` : ""}form-action 'self' https:; base-uri 'none'; frame-ancestors 'none'`,
     },
   });
 }

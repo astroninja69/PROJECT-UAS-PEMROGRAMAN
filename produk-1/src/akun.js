@@ -51,12 +51,12 @@ async function mulaiSesi(env, url, userId) {
   return `sesi=${token}; ${atribut(url, umur)}`;
 }
 
-async function terkunci(env, kunci) {
+export async function terkunci(env, kunci) {
   const r = await env.DB.prepare("SELECT jumlah, mulai FROM percobaan WHERE kunci = ?").bind(kunci).first();
   return !!r && sekarang() - r.mulai < JENDELA && r.jumlah >= BATAS_GAGAL;
 }
 
-async function catatGagal(env, kunci) {
+export async function catatGagal(env, kunci) {
   await env.DB.prepare(
     `INSERT INTO percobaan (kunci, jumlah, mulai) VALUES (?1, 1, ?2)
      ON CONFLICT(kunci) DO UPDATE SET

@@ -1,5 +1,5 @@
 // Uji alur lokal. Terminal 1: npm run dev. Terminal 2: npm run uji (BASE=http://127.0.0.1:PORT bila port lain).
-// Syarat: .dev.vars berisi MODE=simulasi dan WEBHOOK_TOKEN. Tidak memanggil SumoPod.
+// Syarat: .dev.vars berisi MODE (simulasi atau manual), WEBHOOK_TOKEN, dan ADMIN_TOKEN. Jalankan dua kali, sekali per MODE. Tidak memanggil SumoPod.
 import { readFileSync } from "node:fs";
 
 const BASE = process.env.BASE || "http://127.0.0.1:8787";
@@ -7,7 +7,7 @@ const vars = Object.fromEntries(
   readFileSync(new URL("./.dev.vars", import.meta.url), "utf8")
     .split(/\r?\n/).filter((l) => l && !l.startsWith("#") && l.includes("=")).map((l) => [l.slice(0, l.indexOf("=")), l.slice(l.indexOf("=") + 1)])
 );
-if (vars.MODE !== "simulasi" || !vars.WEBHOOK_TOKEN) throw new Error("Atur MODE=simulasi dan WEBHOOK_TOKEN di .dev.vars");
+if (!["simulasi", "manual"].includes(vars.MODE) || !vars.WEBHOOK_TOKEN || !vars.ADMIN_TOKEN) throw new Error("Atur MODE (simulasi atau manual), WEBHOOK_TOKEN, dan ADMIN_TOKEN di .dev.vars");
 
 let gagal = 0, lolos = 0;
 const cek = (nama, ok, info = "") => { console.log(`${ok ? "LOLOS" : "GAGAL"}  ${nama}${ok ? "" : "  " + info}`); ok ? lolos++ : gagal++; };
@@ -77,19 +77,61 @@ await b(`/catatan/${ids[0]}/hapus`, {});
 cek("pengguna lain tidak bisa menghapus", (await a(`/riwayat?bulan=${bulan}`)).teks.match(/action="\/catatan\/\d+"/g).length === 2);
 cek("ekspor CSV dikunci di paket gratis", (await a(`/ekspor.csv?bulan=${bulan}`)).status === 303);
 
-await a("/langganan/pro", {});
-const order = (await a("/akun")).teks.match(/ord_[0-9a-f]{20}/)?.[0];
-cek("pembayaran menunggu tercatat", !!order);
-const hook = (amount, token) => fetch(BASE + "/webhook/sumopod", { method: "POST", headers: { "content-type": "application/json", "X-Webhook-Token": token }, body: JSON.stringify({ event: "payment.completed", data: { order_id: order, amount } }) });
+// Pembayaran QRIS manual: halaman bayar, timer, refresh, cek, admin.
+const bacaNominal = (t) => Number((t.match(/class="nominal">Rp([\d.]+)</)?.[1] ?? "").replaceAll(".", ""));
+r = await a("/langganan/pro", {});
+const halA = r.headers.get("location") ?? "";
+cek("langganan mengarah ke halaman bayar", /^\/bayar\/ord_[0-9a-f]{20}$/.test(halA), halA);
+const order = halA.split("/")[2];
+r = await a(halA);
+const nomA = bacaNominal(r.teks), sisaA = Number(r.teks.match(/data-sisa="(\d+)"/)?.[1]);
+cek("QR dan nominal berkode unik tampil", r.teks.includes('src="/qris.jpg"') && nomA > 15000 && nomA < 15000 + 100, nomA);
+cek("timer 10 menit", sisaA >= 595 && sisaA <= 600 && r.teks.includes(`animation-delay:${sisaA}s`), sisaA);
+cek("skrip hanya lewat nonce", /script-src 'nonce-[0-9a-f]{32}'/.test(r.headers.get("content-security-policy") ?? "") && /<script nonce="[0-9a-f]{32}">/.test(r.teks));
+cek("pengguna lain tidak bisa membuka tagihan", (await b(halA)).status === 404);
+cek("tagihan aktif dipakai ulang", (await a("/langganan/pro", {})).headers.get("location") === halA);
+const hook = (amount, token, id = order) => fetch(BASE + "/webhook/sumopod", { method: "POST", headers: { "content-type": "application/json", "X-Webhook-Token": token }, body: JSON.stringify({ event: "payment.completed", data: { order_id: id, amount } }) });
 cek("webhook token salah ditolak", (await hook(15000, "salah")).status === 401);
 await hook(1, vars.WEBHOOK_TOKEN);
 cek("nominal salah tidak mengaktifkan", !(await a("/akun")).teks.includes("Aktif sampai"));
-await hook(15000, vars.WEBHOOK_TOKEN);
-cek("webhook sah mengaktifkan Pro", (await a("/akun")).teks.includes("Aktif sampai"));
+r = await a(`${halA}/perbarui`, {});
+const halB = r.headers.get("location") ?? "";
+cek("refresh QR membuat tagihan baru", halB !== halA && /^\/bayar\/ord_[0-9a-f]{20}$/.test(halB), halB);
+r = await a(halA);
+cek("tagihan lama: waktu habis, QR hilang, ada tombol refresh", r.teks.includes("Waktu habis") && !r.teks.includes('src="/qris.jpg"') && r.teks.includes(`${halA}/perbarui`) && !r.teks.includes('id="sisa"'));
+const orderB = halB.split("/")[2];
+const nomB = bacaNominal((await a(halB)).teks);
+await a(`${halB}/cek`, {});
+r = await a(halB);
+if (vars.MODE === "simulasi") {
+  cek("simulasi: cek pembayaran langsung berhasil", r.teks.includes("Pembayaran berhasil") && r.teks.includes("SIMULASI"));
+} else {
+  cek("cek pembayaran: tercatat tapi belum aktif", r.teks.includes("Pembayaran tercatat") && !(await a("/akun")).teks.includes("Aktif sampai"));
+  const adm = klien();
+  cek("admin menolak token salah", (await adm("/admin/pembayaran", { token: "salah" })).status === 401);
+  r = await adm("/admin/pembayaran", { token: vars.ADMIN_TOKEN });
+  cek("admin melihat tagihan menunggu konfirmasi", r.status === 200 && r.teks.includes(orderB) && r.teks.includes("menunggu konfirmasi"));
+  r = await adm("/admin/pembayaran", { token: vars.ADMIN_TOKEN, aksi: "konfirmasi", order_id: orderB });
+  cek("admin mengonfirmasi", r.teks.includes("dikonfirmasi"));
+  cek("konfirmasi ganda ditolak", (await adm("/admin/pembayaran", { token: vars.ADMIN_TOKEN, aksi: "konfirmasi", order_id: orderB })).teks.includes("sudah lunas"));
+  cek("halaman bayar berhasil setelah dikonfirmasi", (await a(halB)).teks.includes("Pembayaran berhasil"));
+}
+r = await a("/akun");
+cek("langganan aktif dan ada tombol batalkan", r.teks.includes("Aktif sampai") && r.teks.includes("Batalkan langganan"));
+cek("webhook ganda tidak memperpanjang", (await (await hook(nomB, vars.WEBHOOK_TOKEN, orderB)).json()).ulang === true);
 r = await a(`/ekspor.csv?bulan=${bulan}`);
 cek("ekspor CSV untuk Pro", r.status === 200 && r.headers.get("content-type").startsWith("text/csv") && r.teks.split("\n")[0].startsWith("tanggal,aplikasi") && r.teks.split("\n").length === 4, r.status);
 r = await a(`/app?bulan=${bulan}`);
 cek("grafik 6 bulan terbuka untuk Pro", r.teks.includes("6 bulan terakhir") && !r.teks.includes("ada di paket Pro"));
+
+r = await a("/langganan/batal");
+cek("halaman konfirmasi batal", r.status === 200 && r.teks.includes("Ya, batalkan langganan"));
+r = await a("/langganan/batal", {});
+cek("batalkan langganan", r.headers.get("location") === "/akun?batal=1");
+r = await a("/akun?batal=1");
+cek("setelah batal kembali ke paket gratis", !r.teks.includes("Aktif sampai") && r.teks.includes("Langganan dibatalkan") && r.teks.includes("Belum aktif"));
+cek("fitur Pro nonaktif setelah batal", (await a(`/ekspor.csv?bulan=${bulan}`)).status === 303);
+cek("batal saat tidak berlangganan dialihkan", (await a("/langganan/batal")).status === 303);
 
 r = await a("/akun/hapus", { sandi: "salah-sandi-123" });
 cek("hapus akun dengan sandi salah ditolak", r.headers.get("location") === "/akun?galat=sandi");
