@@ -10,6 +10,3 @@ Thumbs.db
 !.dev.vars.example
 .wrangler/
 node_modules/
-
-# Gambar QRIS pengelola: dipasang dari laptop saat deploy, tidak boleh masuk Git
-produk-*/publik/qris.*

@@ -41,7 +41,7 @@ Saat ini langganan dibayar ke QRIS pengelola (`MODE=manual`), belum lewat SumoPo
 4. Pengelola membuka `/admin/pembayaran`, memasukkan `ADMIN_TOKEN`, mencocokkan nominal dengan mutasi, lalu menekan Konfirmasi. Baru setelah itu layar "Pembayaran berhasil" tampil dan semua fitur terbuka.
 5. Tombol **Batalkan langganan** di menu Akun langsung menonaktifkan fitur berbayar (sisa masa aktif tidak dikembalikan).
 
-Gambar QRIS disimpan di `publik/qris.jpg`. Berkas itu sengaja **tidak masuk Git** (ada di `.gitignore`) karena memuat identitas merchant; taruh dari laptop pengelola sebelum `wrangler deploy`. Hitung mundur dan penyembunyian gambar hanya di tampilan: gambar tetap bisa dibuka lewat `/qris.jpg`.
+Gambar QRIS ada di `publik/qris.jpg` dan ikut tersimpan di repo supaya aplikasi langsung menampilkan QR setelah diunduh dari GitHub. Isinya memuat identitas merchant pemilik QRIS, dan repo yang dibuat public berarti QRIS itu bisa dilihat siapa pun; ganti berkasnya dengan QRIS milikmu sendiri bila dipakai orang lain. Hitung mundur dan penyembunyian gambar hanya di tampilan: gambar tetap bisa dibuka lewat `/qris.jpg`.
 
 `MODE=simulasi` (hanya localhost): tombol "Cek pembayaran" langsung berhasil, untuk demo lokal. `MODE=sandbox` atau `live` memakai SumoPod dan webhook seperti sebelumnya.
 
@@ -49,7 +49,7 @@ Gambar QRIS disimpan di `publik/qris.jpg`. Berkas itu sengaja **tidak masuk Git*
 
 1. `npx wrangler d1 create ojolbersih`, ganti `database_id` di `wrangler.jsonc`.
 2. `npx wrangler d1 migrations apply ojolbersih --remote`.
-3. Taruh gambar QRIS di `publik/qris.jpg`.
+3. Ganti `publik/qris.jpg` dengan QRIS milikmu bila perlu.
 4. `npx wrangler secret put ADMIN_TOKEN` (teks acak panjang, hanya untuk pengelola).
 5. `npx wrangler deploy`.
 6. Untuk SumoPod nanti: `SUMOPOD_API_KEY` dan `WEBHOOK_TOKEN` sebagai secret, ubah `MODE`, dan atur Webhook URL ke `<alamat>/webhook/sumopod`.
