@@ -20,6 +20,13 @@ Tautan mengarah ke versi tag `tugas-1`.
 | TK1 | [saring-20.md](https://github.com/astroninja69/lp-k04-50-masalah/blob/tugas-1/01-riset/saring-20.md) (20 lolos, syarat SaaS) | Dzaki | Selesai; belum diuji ke pengguna |
 | TK1 | [KENAPA-KAMI.md](https://github.com/astroninja69/lp-k04-50-masalah/blob/tugas-1/KENAPA-KAMI.md) v1 | Dzaki | Terisi; sebagian biaya tidak tercantum di sumber |
 
-Folder `02-penilaian/`, `03-pemasaran/`, dan `produk-*` adalah kerangka dan draf untuk TK2 dan TK3; belum menjadi bagian pengumpulan ini.
+### Draf TK2 dan TK3 (belum dirilis, tautan ke `main`)
+
+| Tugas | Isi | Status per 18 Des 2026 |
+|---|---|---|
+| TK2 | [02-penilaian](https://github.com/astroninja69/lp-k04-50-masalah/tree/main/02-penilaian) | Draf. Riset pesaing dan bukti ulasan ada; form validasi D sampai G belum punya responden; Top 5 dan aturan pemenang belum disetujui kelompok; belum ada tag `tugas-2` |
+| TK3 | [produk-1 KosTagih](https://github.com/astroninja69/lp-k04-50-masalah/tree/main/produk-1), [produk-2 Sisa Untung](https://github.com/astroninja69/lp-k04-50-masalah/tree/main/produk-2) (Doni), [produk-4 OjolBersih](https://github.com/astroninja69/lp-k04-50-masalah/tree/main/produk-4) | Kode ada dan diuji lokal; belum ada yang tayang di Cloudflare; pembayaran QRIS manual belum dicoba dengan uang sungguhan; produk 3 dan 5 belum dikerjakan |
+
+Folder `03-pemasaran/` adalah kerangka; belum menjadi bagian pengumpulan TK1.
 
 Batas waktu: Release `tugas-1` paling lambat **23.59 WIB, sehari sebelum pertemuan 2**.

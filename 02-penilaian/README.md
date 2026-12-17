@@ -1,6 +1,6 @@
 # TK2: Riset Pesaing, Matriks, Top 5
 
-**Status: kerangka. Belum ada data.** Mulai setelah `01-riset/saring-20.md` selesai.
+**Status (18 Des 2026): draf, belum dirilis.** Riset pesaing, bukti ulasan, draf Top 5, dan draf aturan pemenang sudah ada; validasi D sampai G masih 0 responden, jadi skor akhir dan Top 5 belum bisa dikunci.
 
 ## Urutan kerja
 
@@ -31,8 +31,12 @@ Paling lambat 23.59 WIB, sehari sebelum pertemuan 3.
 - [ ] Uji sensitivitas dan keputusan Top 5
 - [ ] Aturan pemenang
 - [ ] `KENAPA-KAMI.md` v2 untuk Top 5 (draf: tiap produk sudah 3 alternatif atau lebih; belum disetujui)
-- [ ] Setiap kutipan ulasan cocok dengan tangkapan layarnya
+- [ ] Setiap kutipan ulasan cocok dengan tangkapan layarnya (dicek AI 18 Des 2026: pola utama cocok, tetapi 3 klaim tidak terlihat di gambar dan sudah ditandai di [riset-pesaing.md](riset-pesaing.md); belum diperiksa manusia)
 - [ ] Form validasi memuat pemberitahuan data
 - [ ] `LOG-AI.md` diperbarui
 - [ ] Papan Status menautkan ke tag `tugas-2`
-- [ ] Tidak ada tanda `[ISI` yang tersisa
+- [ ] Tidak ada tanda `[ISI` yang tersisa. Sisa per 18 Des 2026 sengaja belum diisi karena butuh keputusan atau data manusia:
+  - tautan Google Sheets matriks (di atas) dan tanggal disepakati serta tanggal periode di [aturan-pemenang.md](aturan-pemenang.md);
+  - [template-kenapa-kami-v2.md](template-kenapa-kami-v2.md) dan [pesan-ajakan.md](validasi/pesan-ajakan.md) adalah templat, bukan isian;
+  - `[ISI]` di [form-validasi.md](form-validasi.md) adalah penanda pertanyaan templat;
+  - [produk-3](../produk-3/README.md) dan [produk-5](../produk-5/README.md) belum punya penanggung jawab.

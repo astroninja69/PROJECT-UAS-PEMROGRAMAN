@@ -36,7 +36,7 @@ Struktur lengkap: minimal tiga alternatif per produk, termasuk cara manual. **Al
 | Alternatif | Biaya (sumber, tanggal cek) | Kelebihan | Kelemahan | Celah dari ulasan atau validasi |
 |---|---|---|---|---|
 | Buku dan pengingat chat | Gratis | Dipakai ketiga responden kos | Telat bayar sampai sekitar 1 bulan; 2 dari 3 menyebut menagih paling merepotkan | Form C R7–R9 |
-| Kos Manager | Gratis maksimal 3 kamar; Rp59.000 dan Rp99.000 per bulan (kosmanager.id, 3 Des 2026) | Aplikasi iOS dan Android, ekspor PDF dan Excel | Paket gratis tanpa ekspor dan email tagihan | 1 ulasan bintang 3 menyoal batas paket gratis ([bukti](02-penilaian/bukti/ulasan-51-kosmanager-2026-12-11.jpg)) |
+| Kos Manager | Gratis maksimal 3 kamar; Rp59.000 dan Rp99.000 per bulan (kosmanager.id, 3 Des 2026) | Aplikasi iOS dan Android, ekspor PDF dan Excel | Paket gratis tanpa ekspor dan email tagihan | 1 ulasan bintang 3 (16 Mei 2026) disebut menyoal batas paket gratis; **isinya terpotong di bukti, belum terverifikasi** ([bukti](02-penilaian/bukti/ulasan-51-kosmanager-2026-12-11.jpg)) |
 | [SuperKos](https://play.google.com/store/apps/details?id=com.skoslandord) | Tidak tercantum di halaman Play (11 Des 2026) | Tagihan, okupansi, laporan, pengawasan staf; 50 rb+ unduhan, rating 4,1 | Harga tidak terlihat sebelum memasang | Ulasan belum dibaca; [bukti](02-penilaian/bukti/alternatif-51-superkos.jpg) |
 
 - **Alasan kami dibuat:** 3 dari 3 pemilik kos mau membayar sampai Rp50.000 per bulan dan belum ada yang memakai aplikasi.
