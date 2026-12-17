@@ -20,7 +20,7 @@ Dibuat di akun Google Dzaki lewat skrip Apps Script, dengan pertanyaan yang sama
 
 Sheet jawaban (privat, hanya pemilik akun): https://docs.google.com/spreadsheets/d/1tBSfNk0994DTSlLC0jLKfpzJSmuZEGZTlnVmpcC_ICQ/edit
 
-Form tambahan untuk kandidat 28, 41, 31, dan 12 ada di [form-d-g.md](form-d-g.md).
+Form tambahan untuk kandidat 28, 41, 31, dan 12 ada di [form-d-g.md](form-d-g.md). Draf form untuk kandidat 21 dan 55 ada di [form-h-i.md](form-h-i.md) (belum dibuat di Google Forms).
 
 ## Cara memakai
 
